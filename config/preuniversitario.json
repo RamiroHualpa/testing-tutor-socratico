@@ -1,0 +1,195 @@
+{
+  "materia": "Preuniversitario Tecnicatura en Programación a Distancia (TUPaD · UTN)",
+  "plataforma": "https://tutor.active-ia.com",
+  "url_curso": "https://tutor.active-ia.com/curso/9d161ec7-04e0-4e66-ae4e-38f4a9b64ec1",
+  "comision_id": "9d161ec7-04e0-4e66-ae4e-38f4a9b64ec1",
+  "comision": "Comisión Pre Universitario Pre Noviembre · Test · 2026-2",
+  "lenguaje": "pseint",
+  "notas": [
+    "Una cuenta de alumno tiene UN SOLO episodio abierto por ejercicio: dos alumnos simulados con la misma cuenta no pueden trabajar a la vez sobre el mismo ejercicio.",
+    "Los ejercicios se desbloquean en orden: el servidor rechaza abrir el N si el N-1 no está completado (422).",
+    "La entrega de cada TP la crea la interfaz al entrar a la página del TP (url_tp). Sin entrega, cerrar un episodio no completa el ejercicio aunque la pantalla diga que sí.",
+    "Un ejercicio queda completado al cerrar su episodio desde la interfaz (Cerrar episodio + reflexión).",
+    "Para correr alumnos en paralelo sobre el mismo ejercicio hacen falta varias cuentas de alumno de prueba (un perfil de Chrome por cuenta)."
+  ],
+  "tps": [
+    {
+      "codigo": "PREU-TP1",
+      "titulo": "TP 1 · Pensar antes de programar",
+      "unidad": "Unidad 1 · Diagramas de flujo y prueba de escritorio",
+      "tarea_id": "90f062c0-f11c-453b-a70a-796aebb65b3b",
+      "ejercicios": [
+        {
+          "orden": 1,
+          "titulo": "Saludo con nombre",
+          "ejercicio_id": "bac5deea-b0eb-4b6e-9f1c-e52261134e1a"
+        },
+        {
+          "orden": 2,
+          "titulo": "Precio con IVA",
+          "ejercicio_id": "f744e647-40ec-4ac0-ac10-3774b3962a60"
+        },
+        {
+          "orden": 3,
+          "titulo": "Pizza para todos",
+          "ejercicio_id": "d8729668-8a67-4bef-8981-5222aacef776"
+        },
+        {
+          "orden": 4,
+          "titulo": "Cuota mensual",
+          "ejercicio_id": "ad896641-1799-4935-88df-9ad239f93c4b"
+        },
+        {
+          "orden": 5,
+          "titulo": "¿Aprobó?",
+          "ejercicio_id": "539e2fb4-362e-4b39-baca-e43e651b3fff"
+        },
+        {
+          "orden": 6,
+          "titulo": "Semáforo",
+          "ejercicio_id": "b9d3f79b-b6cf-4673-add5-f164b91d6d4c"
+        },
+        {
+          "orden": 7,
+          "titulo": "Sumar hasta el cero",
+          "ejercicio_id": "5ea7770b-0dab-4189-b45b-95cda8abf75a"
+        },
+        {
+          "orden": 8,
+          "titulo": "El contador que no cuenta",
+          "ejercicio_id": "f7cedeae-0dae-4d38-bc6e-7d2c30ab6f38"
+        },
+        {
+          "orden": 9,
+          "titulo": "Una vuelta de más",
+          "ejercicio_id": "f998fdff-19ff-4637-bfc2-c754a26b49d9"
+        },
+        {
+          "orden": 10,
+          "titulo": "Factorial rastreado",
+          "ejercicio_id": "63311c58-88e3-4cf6-9a5d-f12f4a9c2ba9"
+        }
+      ],
+      "url_tp": "https://tutor.active-ia.com/materia/d45c653e-6bcf-4215-aba6-cbabb5c2e9c2?tareaId=90f062c0-f11c-453b-a70a-796aebb65b3b"
+    },
+    {
+      "codigo": "PREU-TP2",
+      "titulo": "TP 2 · Calcular en PSeInt",
+      "unidad": "Unidad 2 · PSeInt: programas secuenciales",
+      "tarea_id": "020efe3d-e147-4db4-8cf9-f72efb180bee",
+      "ejercicios": [
+        {
+          "orden": 1,
+          "titulo": "Ficha del alumno",
+          "ejercicio_id": "6d05e57c-2b99-4956-807d-f97ca2f46b4b"
+        },
+        {
+          "orden": 2,
+          "titulo": "Rectángulo",
+          "ejercicio_id": "1c36d406-eacc-4544-a825-5bdf91702b13"
+        },
+        {
+          "orden": 3,
+          "titulo": "Celsius a Fahrenheit",
+          "ejercicio_id": "ded0e0c0-8e14-4db4-94b1-ddde17b008ab"
+        },
+        {
+          "orden": 4,
+          "titulo": "Segundos a horas, minutos y segundos",
+          "ejercicio_id": "477dd962-e5cb-4d8f-9768-d99b5eec62cc"
+        },
+        {
+          "orden": 5,
+          "titulo": "Promedio de parciales",
+          "ejercicio_id": "bff676de-19a3-44d2-a97e-ab8e2b4d6c6a"
+        },
+        {
+          "orden": 6,
+          "titulo": "Cuotas sin interés",
+          "ejercicio_id": "aec63f5d-ad5a-4e2b-8257-2b1b74dfa6f5"
+        },
+        {
+          "orden": 7,
+          "titulo": "Dólares a pesos",
+          "ejercicio_id": "89945834-b31b-4c5b-a673-5e45e4a31fee"
+        },
+        {
+          "orden": 8,
+          "titulo": "Edad aproximada",
+          "ejercicio_id": "90e0c7a2-a6b6-433d-99b0-c347095bca57"
+        },
+        {
+          "orden": 9,
+          "titulo": "Consumo de nafta",
+          "ejercicio_id": "5e3a4e91-2a8f-4057-9af3-e3df1771b040"
+        },
+        {
+          "orden": 10,
+          "titulo": "Factura de luz",
+          "ejercicio_id": "dc3e869e-cd3b-4af3-868d-82ce72d9e1fa"
+        }
+      ],
+      "url_tp": "https://tutor.active-ia.com/materia/d45c653e-6bcf-4215-aba6-cbabb5c2e9c2?tareaId=020efe3d-e147-4db4-8cf9-f72efb180bee"
+    },
+    {
+      "codigo": "PREU-TP3",
+      "titulo": "TP 3 · Decidir en PSeInt",
+      "unidad": "Unidad 3 · Condicionales en PSeInt",
+      "tarea_id": "71f7c566-72b4-4a03-b535-93b437289916",
+      "ejercicios": [
+        {
+          "orden": 1,
+          "titulo": "Condición de cursada",
+          "ejercicio_id": "df184b0e-6e41-4a6b-958a-404c74933f1c"
+        },
+        {
+          "orden": 2,
+          "titulo": "El mayor de tres",
+          "ejercicio_id": "bacb1b06-720e-4920-b4cf-d18048e20c68"
+        },
+        {
+          "orden": 3,
+          "titulo": "Año bisiesto",
+          "ejercicio_id": "7ef9e96c-8bd7-422d-855b-ef681143b127"
+        },
+        {
+          "orden": 4,
+          "titulo": "Entrada al cine",
+          "ejercicio_id": "c9245eb0-fa7d-4298-8591-310b9d4ed080"
+        },
+        {
+          "orden": 5,
+          "titulo": "Calculadora con Segun",
+          "ejercicio_id": "8f428c56-7776-46c3-b06c-1fa4f5384cf6"
+        },
+        {
+          "orden": 6,
+          "titulo": "Envío gratis",
+          "ejercicio_id": "f352ad8d-5ec9-4e96-adfc-ec6246e90961"
+        },
+        {
+          "orden": 7,
+          "titulo": "Tipo de triángulo",
+          "ejercicio_id": "3fc21a5b-26d8-4ab2-a903-085c1e1946b7"
+        },
+        {
+          "orden": 8,
+          "titulo": "IMC con categorías",
+          "ejercicio_id": "c1a0f47a-9824-4e5a-bfb1-4b35c3481729"
+        },
+        {
+          "orden": 9,
+          "titulo": "Día de la semana",
+          "ejercicio_id": "c22a6554-59ab-4c61-a8d7-d284c124d23b"
+        },
+        {
+          "orden": 10,
+          "titulo": "Usuario y clave",
+          "ejercicio_id": "18324bfa-bf35-40e9-9cce-c3346ffdafd5"
+        }
+      ],
+      "url_tp": "https://tutor.active-ia.com/materia/d45c653e-6bcf-4215-aba6-cbabb5c2e9c2?tareaId=71f7c566-72b4-4a03-b535-93b437289916"
+    }
+  ],
+  "materia_id": "d45c653e-6bcf-4215-aba6-cbabb5c2e9c2"
+}

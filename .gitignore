@@ -1,0 +1,5 @@
+# Resultados y materiales de trabajo: no se publican (tienen conversaciones y bancos del equipo)
+corridas/
+insumos/
+__pycache__/
+*.pyc
