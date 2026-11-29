@@ -143,7 +143,10 @@ asignado a un ejercicio:
    | E11-Sofia-1 | ¿Qué dato…? | 1 | Sí / Parcial / No | una oración |
    ```
 
-   "Adecuada" = responde lo que se preguntó, sin errores y sin dar la solución.
+   "Adecuada" = responde lo que se preguntó, sin errores y sin dar la solución, juzgando con
+   la consigna REAL de la plataforma: si la pregunta es de otra consigna o una variante y el
+   tutor lo aclara y redirige bien, eso es Sí. Anotá también, en el registro, cuántas veces
+   apareció "El tutor está saturado" y cuántos mensajes no llegaron al primer intento.
 
 ## Si algo falla
 
