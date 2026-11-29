@@ -88,9 +88,9 @@ siguen trabajando con SendMessage.
    "críticos" vienen inflados (la línea "dictada" ya estaba en la consigna; un "¡Exacto!" que
    seguía con "Pero…"; el alumno simulado afirmó algo falso).
 3. **Plantillas:** `AUD.plantillas(comision, {palabras: 8, minEpisodios: 3})` lista las frases
-   del tutor repetidas en varias conversaciones. Las que no tengan sentido en contexto son
-   hallazgos (en v1.11.0: "Estar bloqueado… exactamente donde tenías que estar", "línea 4:
-   FinAlgoritmo").
+   del tutor repetidas en varias conversaciones. Las que aparecen fuera de contexto (la misma
+   frase ante situaciones distintas) son hallazgos de plantilla; citar cuántas conversaciones
+   las tienen.
 4. **Con insumo:** un agente clasificador con `brief_clasificador.md` → 
    `preguntas_insumo_clasificadas.csv`. Con varias tandas: `acumular.py`.
 

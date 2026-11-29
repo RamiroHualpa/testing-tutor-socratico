@@ -1,0 +1,513 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tutorial · Testing del tutor socrático · HUALPUSHER</title>
+<style>
+:root{--p:#0B0B0C;--bg:#F6F5F2;--card:#FFFFFF;--ink:#16171A;--mut:#5E6168;--line:#E3E1DB;--soft:#EEECE6;--ok:#2E7D32;--bad:#B3261E;--warn:#A35A00;--code:#F0EEE8}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--p:#F2F1ED;--bg:#111214;--card:#1A1B1F;--ink:#ECEBE7;--mut:#A3A6AD;--line:#2C2E34;--soft:#222429;--ok:#81C784;--bad:#FF8A80;--warn:#FFB74D;--code:#24262B}}
+:root[data-theme="dark"]{--p:#F2F1ED;--bg:#111214;--card:#1A1B1F;--ink:#ECEBE7;--mut:#A3A6AD;--line:#2C2E34;--soft:#222429;--ok:#81C784;--bad:#FF8A80;--warn:#FFB74D;--code:#24262B}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Segoe UI",system-ui,-apple-system,Roboto,"Helvetica Neue",Arial,sans-serif}
+header{background:#0B0B0C;color:#fff}
+.hwrap{max-width:1180px;margin:0 auto;padding:22px 16px;display:flex;gap:18px;align-items:center}
+.hwrap img{width:64px;height:64px;flex:none}
+.marca{letter-spacing:.34em;font-weight:700;font-size:.74rem;opacity:.75}
+header h1{margin:2px 0 0;font-size:1.45rem;line-height:1.25}
+header p{margin:2px 0 0;opacity:.7;font-size:.9rem}
+.tema{margin-left:auto;background:transparent;color:#fff;border:1px solid #555;border-radius:20px;padding:6px 12px;font:inherit;font-size:.85rem;cursor:pointer}
+.progreso{height:4px;background:#2a2a2a}.progreso i{display:block;height:100%;width:0;background:#fff;transition:width .3s}
+.layout{max-width:1180px;margin:0 auto;padding:18px 16px 60px;display:grid;grid-template-columns:260px 1fr;gap:26px}
+nav{position:sticky;top:12px;align-self:start}
+nav ol{list-style:none;margin:0;padding:0;counter-reset:p}
+nav li{margin:2px 0}
+nav button{all:unset;cursor:pointer;display:flex;gap:10px;align-items:center;width:100%;padding:8px 10px;border-radius:8px;color:var(--mut);font-size:.93rem}
+nav button:hover{background:var(--soft);color:var(--ink)}
+nav button.activo{background:var(--p);color:var(--bg)}
+nav .n{width:24px;height:24px;border-radius:50%;border:1.5px solid currentColor;display:grid;place-items:center;font-size:.75rem;font-weight:700;flex:none}
+nav button.visto .n{background:currentColor}nav button.visto .n b{color:var(--bg)}
+nav button.activo.visto .n b{color:var(--p)}
+.selector{display:none}
+section.paso{display:none;animation:entra .25s ease}
+section.paso.activo{display:block}
+@keyframes entra{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.eyebrow{letter-spacing:.2em;text-transform:uppercase;font-size:.74rem;font-weight:700;color:var(--mut)}
+h2{font-size:1.7rem;margin:4px 0 12px;line-height:1.25}
+h3{font-size:1.08rem;margin:22px 0 8px}
+p{margin:8px 0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin:14px 0}
+.lead{font-size:1.08rem;color:var(--ink)}
+.mut{color:var(--mut)}
+code,.mono{font-family:Consolas,"Cascadia Mono",ui-monospace,monospace;font-size:.9em}
+code{background:var(--code);padding:1px 6px;border-radius:5px}
+.cmd{position:relative;background:#0B0B0C;color:#EDEDED;border-radius:10px;padding:12px 14px;margin:10px 0;font-family:Consolas,ui-monospace,monospace;font-size:.88rem;white-space:pre-wrap;word-break:break-word}
+.cmd button{position:absolute;top:8px;right:8px;background:#2b2b2b;color:#fff;border:0;border-radius:6px;padding:4px 10px;font:inherit;font-size:.78rem;cursor:pointer}
+.cmd button.ok{background:#2E7D32}
+.flujo{display:flex;flex-wrap:wrap;gap:8px;align-items:stretch;margin:14px 0}
+.flujo div{flex:1 1 120px;background:var(--card);border:1.5px solid var(--p);border-radius:10px;padding:10px 12px;font-size:.88rem;position:relative}
+.flujo div b{display:block;font-size:.95rem;margin-bottom:2px}
+.flujo div::after{content:"→";position:absolute;right:-14px;top:50%;transform:translateY(-50%);color:var(--mut);font-weight:700}
+.flujo div:last-child::after{content:""}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.tip{border-left:4px solid var(--p);background:var(--soft);padding:10px 14px;border-radius:0 8px 8px 0;margin:12px 0}
+.alerta{border-left:4px solid var(--bad);background:var(--soft);padding:10px 14px;border-radius:0 8px 8px 0;margin:12px 0}
+ul.lista{margin:6px 0 6px 20px;padding:0}ul.lista li{margin:5px 0}
+.arbol{font-family:Consolas,ui-monospace,monospace;font-size:.9rem;line-height:1.9}
+.arbol button{all:unset;cursor:pointer;border-radius:5px;padding:0 6px}
+.arbol button:hover,.arbol button.sel{background:var(--p);color:var(--bg)}
+.arbol .ind{color:var(--mut)}
+.explica{min-height:90px}
+.registro{font-family:Consolas,ui-monospace,monospace;font-size:.86rem;line-height:1.7;background:var(--code);border-radius:10px;padding:14px;overflow-x:auto;white-space:pre-wrap}
+.registro .hot{cursor:pointer;border-bottom:2px dotted var(--ink);background:rgba(127,127,127,.12);border-radius:3px}
+.registro .hot.sel{background:var(--p);color:var(--bg)}
+.burbuja{position:relative}
+.crit{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:10px}
+details{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 14px}
+details summary{cursor:pointer;font-weight:600}
+details[open]{border-color:var(--p)}
+.escala{display:flex;gap:6px;margin:8px 0 2px;font-size:.84rem}
+.escala span{flex:1;border-radius:6px;padding:6px 8px;background:var(--soft)}
+.escala .e2{border-left:4px solid var(--ok)}.escala .e0{border-left:4px solid var(--bad)}
+.pasos4{counter-reset:k;list-style:none;padding:0;margin:10px 0}
+.pasos4 li{counter-increment:k;position:relative;padding:10px 12px 10px 52px;background:var(--card);border:1px solid var(--line);border-radius:10px;margin:8px 0}
+.pasos4 li::before{content:counter(k);position:absolute;left:12px;top:10px;width:28px;height:28px;border-radius:50%;background:var(--p);color:var(--bg);display:grid;place-items:center;font-weight:700}
+.trampa{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.caso{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin:14px 0}
+.caso .tag{display:inline-block;font-size:.74rem;font-weight:700;border:1px solid currentColor;border-radius:10px;padding:0 8px;margin-right:6px}
+.cita{font-style:italic;border-left:3px solid var(--p);padding:4px 10px;margin:8px 0;background:var(--soft);border-radius:0 6px 6px 0}
+.opciones{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.opciones button{font:inherit;font-size:.9rem;padding:8px 14px;border-radius:20px;border:1.5px solid var(--p);background:transparent;color:var(--ink);cursor:pointer}
+.opciones button:hover{background:var(--soft)}
+.opciones button.bien{background:var(--ok);border-color:var(--ok);color:#fff}
+.opciones button.mal{background:var(--bad);border-color:var(--bad);color:#fff}
+.devolucion{display:none;margin-top:10px;padding:10px 12px;border-radius:8px;background:var(--soft)}
+.devolucion.ver{display:block}
+.puntaje{font-weight:700;font-size:1.1rem}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:10px 0}
+.kpi{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--p);border-radius:8px;padding:10px 12px}
+.kpi b{display:block;font-size:1.4rem}.kpi span{color:var(--mut);font-size:.82rem}
+table{width:100%;border-collapse:collapse;font-size:.9rem}th,td{text-align:left;padding:7px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--mut);font-size:.76rem;text-transform:uppercase;letter-spacing:.05em}
+.amarillo{background:#FFF4CC;color:#16171A}
+.check label{display:flex;gap:10px;align-items:flex-start;padding:8px 10px;border-radius:8px;cursor:pointer}
+.check label:hover{background:var(--soft)}
+.check input{margin-top:5px;width:18px;height:18px;accent-color:var(--p)}
+.navpaso{display:flex;justify-content:space-between;gap:10px;margin-top:26px}
+.navpaso button{font:inherit;padding:10px 18px;border-radius:24px;border:1.5px solid var(--p);background:var(--p);color:var(--bg);cursor:pointer;font-weight:600}
+.navpaso button.sec{background:transparent;color:var(--ink)}
+.navpaso button:disabled{opacity:.35;cursor:default}
+footer{max-width:1180px;margin:0 auto;padding:18px 16px;color:var(--mut);font-size:.82rem;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.solo-print{display:none}
+@media (max-width:820px){.layout{grid-template-columns:1fr}nav{display:none}.selector{display:block;width:100%;padding:10px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit;margin-bottom:8px}.grid2,.trampa{grid-template-columns:1fr}.hwrap img{width:48px;height:48px}header h1{font-size:1.15rem}.flujo div::after{content:""}}
+@page{size:A4;margin:13mm 12mm 15mm}
+@media print{
+ :root{--p:#0B0B0C;--bg:#fff;--card:#fff;--ink:#16171A;--mut:#5E6168;--line:#DDDBD4;--soft:#F1F0EC;--code:#F3F2EE}
+ body{font-size:10.5pt;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ .tema,nav,.selector,.navpaso,.progreso,.cmd button,.solo-pantalla,.explica{display:none!important}
+ .arbol{display:none!important}
+ .layout{display:block;padding:0;max-width:none}
+ section.paso{display:block!important;break-before:page;animation:none}
+ section.paso:first-of-type{break-before:auto}
+ details{break-inside:avoid}details>*{display:block}
+ .devolucion{display:block!important}.solo-print{display:block}
+ .caso,.card,.pasos4 li,tr{break-inside:avoid}
+ .hwrap{max-width:none}
+}
+</style>
+</head>
+<body>
+<header>
+ <div class="hwrap">
+  <img src="data:image/png;base64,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V1fJigSAMpPJZKanp+/0yzWXy5UyBtz6gE+gxIaGhurq6or6qc9kMh0dHXcx9F8vr6i1AUDZa2pquutxwMDAQFHvs69v93HX5QFFsrCwUKQlAXV1dT09PXc64ef6wsriKEMACGyTg+yJiYn29vaCr7dramoy7QeSbGRkpFCXAKqqqlpbW4eGhja5zVcStisAgPKw+aO1VldXBwYGWltbN39mUENDw10sTgCCGBoaam5uvuvTdhsaGnp7ewsyzS9R5xUAQNLV19dvfFfQW1tYWOjv729tba2pqbmjGtLpdFNT08DAgJ3+oexMT0/39PQ0NTVt8GZgQ0NDV1fX3c3yL6MTi4FffL/rAiRWe3v7sWPHCviAuVzub//2b7/73e++9NJLP/zhD2dmZubn59djxvoPVFVVbd269a1vfeuv//qv79y587d+67e2b99ewAKA0ltbW7t48eLY2Ni5c+defvnlqampK1euLC8vP/DAA3V1de9617s+8pGPfPCDHyzshz2fzz/22GOjo6MFfEygUAQASLSBgYGPf/zjRXrwfD6/srKytra2urq6srJSXV19//3333vvvVu2bCnSMwKROHz48KFDh0JXAdycAACJVltbOzU1tXXr1tCFAGzUhQsX3vnOd2azWS2DZHKdDxJtdnb293//90NXAbBR+Xz+iSeeMPqHJBMAIOmOHj167ty50FUAbEh3d7ep/5BwpgBBGaivr//f//t/m5oPJNy5c+fe9773XdtXAEgmdwCgDExOTr744ouhqwC4latXr7a2thr9Q/K5AwBlY2Rk5NFHHw1dBcDNPfnkkydPntQdSD4BAMpGfX39j3/843vuuSd0IQA3OnHixFNPPaUvUBZMAYKyMTk5+YUvfCF0FQA3unTp0jPPPKMvUC7cAYAyMzQ09KEPfSh0FQC/8qEPfWh4eFhHoFy4AwBl5jOf+cza2lroKgB+6cSJE0b/UF4EACgzly9fNhEISIjFxcV//+//fegqgDsjAED5cTQYkBAvvPDC/Px86CqAO2MNAJQlOwIBwZ07d+6xxx4LXQVwx9wBgLI0OTn5pS99KXQVQLzy+fxnP/vZ0FUAd8MdAChjY2Nj7373u0NXAcToyJEjBw4cCF0FcDcEAChjDQ0NY2Nj6bQPMlBSMzMzb3nLW1ZWVvQdypEpQFDGxsfHjx49GroKIDr79+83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AAAiIgAAAEBEBAAAIKEq77RmSAIBAAAAIiIAAABARAQAAACIiAAAAAAREQAAgIRaWloKXQJUIAEAAAAiIgBA4dm3jsrjtxqgYggAAAAQEQEACs+1UgAgsQQAAACIiAAAAAAREQAAACAiAgAAAEREAAAAgIgIAAAAEBEBAAAAIiIAAABARAQAAACIiAAAAAAREQAAACAiAgAAAEREAAAAgIgIAAAAEBEBAAAAIiIAAABARAQAAACIiAAAAAAREQAAACAiAgAAAEREAAAAgIgIAAAAEBEBAAAAIiIAAABARAQAAACIiAAAAAAREQAAACAiAgAAAEREAAAAgIgIAAAAEBEBAAAAIiIAAABARAQAAACIiAAAAAAREQAAACAiAgAAAEREAAAAgIgIAAAAEBEBAAAAIiIAAABARAQAAACIiAAAAAAREQAAACAi94QuACgzuVzu5Zdf/uEPf/jyyy/PzMwsLS2lUqmlpaVMJnP9j93wXwPa9pra2trGxsb3ve99W7duDV0RAIQkAAB34NSpUy+++OL4+HiZdq2uru4rX/nKk08+GboQAAhGAAA26tixY/v378/n8+XbssuXLz/99NOpVEoGACBa1gAAGzIzM/PFL36xrEf/6/L5/O///u8vLi6GLgQAwhAAgA35i7/4i/n5+cpo1uXLl4eHh0NXAQBhCADAhrz00kuV1Klz586FLgEAwhAAgA352c9+VkmdunjxYugSACAMAQDYkPXtPivGK6+8EroEAAhDAAA25NVXX9UpAKgAAgAAAEREAAAAgIgIAAAAEBEBAAAAIiIAAABARAQAAACIiAAAAAAREQAAACAiAgAAAEREAAAAgIgIAAAAEBEBAAAAIiIAAABARAQAAACIiAAAAAAREQAAACAiAgAAAEREAAAAgIgIAAAAEBEBAAAAIiIAAABARAQAAACIiAAAxCiTyYQuAQDCEAAAACAiAgAQI3cAAIiWAAAAABERAAAAICICAAAAREQAAACAiAgAAAAQEQEAAAAiIgAAAEBEBAAAAIiIAAAAABERAAAAICICAAAAREQAAACAiAgAAAAQEQEAAAAiIgAAAEBEBAAAAIiIAAAAABERAAAAICICAAAAREQAAACAiAgAAAAQEQEAAAAiIgAAAEBEBAAgRktLS6FLAIAwBAAAAIiIAADEyB0AAKIlAAAAQEQEAAAAiIgAAAAAEREAAAAgIgIAAABERAAAAICICAAAABARAQAAACIiAAAAQEQEAAAAiIgAAMQok8mELgEAwhAAAAAgIgIAAABERAAAAICICAAAABARAQAAACIiAAAbcv/99+sUAFQAAQCIcd/MCns5ALBxAgCwIQ8//HAldeqRRx4JXQIAhCEAABvS0NBQSZ169NFHQ5cAAGEIAMCG/Jt/82+qqqoqo1k1NTVNTU2hqwCAMAQAYEN27Njxuc99rjKa9Qd/8Afbtm0LXQUAhCEAABt15MiR1tbWsu5XOp3ueE3oQgAgmHvCPTVQZrZt29bf3z88PPzNb37ze9/73szMzOLiYiqVWltbu+eeJP4xWVtb+8WfuXvu2bZt28MPP9zU1PTUU0+Z/c81bgQBcUridzaQWOl0+kOvSaVS+dekUqlcLrdlS0JvJ67Xln5N6FoAIBEEAOAuXRtVJ3b0n/DaoODy+bysC9yWr0YAIlVhU4DW57wB3JYAAAAVIpfLhS4BKAMCAABUgmw2G7oEoDwIAABQCSrmqD6g2AQAACJVW1ubqiD333+/Ve/ARggAAETqXe96V6qCPPTQQwIAsBECAACR+o3f+I3q6upUpfjYxz4WugSgPAgAAERq+/btv/3bv52qCJlM5nd/93dDVwGUBwEAgHh99atfbWpqSpW56urq3t7eHTt2hC4EKA8CAADxeuCBB77zne/09PQ0NDSU4y46tbW1bW1to6OjTz75ZOhagLJxT+gCACCkrVu3vvCaxcXFubm55des/0/33Xfftf/7evfdd9+1//umP7B5609xw4Nfq2f9f33wwQf/0T/6Rxb+AndKAACAX9j2Gr0AKp4pQAAAEBEBAAAAIiIAAABARAQAAACIiAAAAAAREQAAACAiAgAAAEREAAAAgIgIAAAAEBEBAAAAIiIAAABARAQAAACIiAAAAAAREQAAACAiAgAAAEREAAAAgIgIAAAAEBEBAAAAIiIAAABARAQAAACIiAAAAAAREQAAACAiAgAAAEREAAAAgIgIAAAAEBEBAAAAIiIAAABARAQAAACIiAAAAAAREQAAACAiAgAAAEREAAAAgIgIAAAVYtu2baFLAKAMCAAAABARAQCgQmQymdAlAFAGBACACiEAALARAgAAAEREAACoEO4AALARAgAAAEREAACoEEtLS6FLAKAMCAAAABARAQCgQrgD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" alt="HUALPUSHER">
+  <div><div class="marca">HUALPUSHER</div><h1>Testing del tutor socrático con alumnos simulados</h1><p>Tutorial de uso y de lectura de resultados · skill <span class="mono">testing-tutor-socratico</span> v2.0 · Ramiro Hualpa</p></div>
+  <button class="tema" id="tema" title="Cambiar tema">◐ Tema</button>
+ </div>
+ <div class="progreso"><i id="barra"></i></div>
+</header>
+
+<div class="layout">
+<nav><ol id="indice"></ol></nav>
+<main>
+<select class="selector" id="selector" aria-label="Ir al paso"></select>
+
+<!-- 1 -->
+<section class="paso" data-titulo="Qué es y para qué sirve">
+ <div class="eyebrow">Paso 1</div>
+ <h2>Qué es y para qué sirve</h2>
+ <p class="lead">La skill pone a <b>varios alumnos simulados</b> a usar el tutor socrático como lo haría un ingresante que nunca programó. Cada uno pregunta cosas básicas, se equivoca, se frustra o pide la respuesta, y al terminar evalúa al tutor con criterios fijos.</p>
+ <p>El objetivo no es aprobar o desaprobar al tutor, sino <b>encontrar qué mejorar</b> y poder <b>medir si mejoró</b> después de cada cambio, repitiendo exactamente la misma prueba.</p>
+ <div class="flujo">
+  <div><b>1 · Preparar</b>Ejercicios, personas o banco de preguntas</div>
+  <div><b>2 · Simular</b>Hasta 4 alumnos en paralelo en Chrome</div>
+  <div><b>3 · Registrar</b>Transcripción, notas C1–C11 y hallazgos</div>
+  <div><b>4 · Verificar</b>Contra la conversación guardada en la plataforma</div>
+  <div><b>5 · Revisar</b>Vos decidís qué hallazgos son reales</div>
+  <div><b>6 · Informar</b>Informe con marca y mejoras priorizadas</div>
+ </div>
+ <div class="tip"><b>La idea clave:</b> un agente de IA puede equivocarse al evaluar. Por eso la skill separa tres miradas: la del alumno simulado (que anota), la de un segundo agente que relee (opina) y la tuya (decide).</div>
+ <h3>Qué vas a aprender en este tutorial</h3>
+ <ul class="lista">
+  <li>A instalar la skill y correr una prueba, con personas o con un banco de preguntas propio.</li>
+  <li>A leer los productos: registros, planilla de revisión, resumen de conversaciones e informe.</li>
+  <li>A <b>validar un hallazgo</b> sin dejarte llevar por la severidad que puso el agente.</li>
+ </ul>
+</section>
+
+<!-- 2 -->
+<section class="paso" data-titulo="Antes de empezar">
+ <div class="eyebrow">Paso 2</div>
+ <h2>Antes de empezar</h2>
+ <div class="grid2">
+  <div class="card"><h3>Necesitás</h3><ul class="lista">
+   <li><b>Claude Code</b> (app de escritorio o terminal).</li>
+   <li>La extensión <b>Claude in Chrome</b>, conectada.</li>
+   <li>Una <b>cuenta de alumno de prueba</b> inscripta en la comisión de test, con la sesión iniciada en ese Chrome.</li>
+   <li>Python 3 (y <code>openpyxl</code> para la planilla). Chrome o Edge para los PDF.</li>
+  </ul></div>
+  <div class="card"><h3>Reglas de oro</h3><ul class="lista">
+   <li><b>Nunca</b> con un alumno real: todo queda registrado en su cuenta.</li>
+   <li><b>Máximo 4 agentes</b> en paralelo por cuenta: con más, la plataforma limita los pedidos (HTTP 429, "El tutor está saturado").</li>
+   <li>Una cuenta tiene <b>un episodio abierto por ejercicio</b>: dos agentes no pueden trabajar el mismo ejercicio a la vez.</li>
+   <li>Las corridas (conversaciones y hallazgos) <b>no se publican</b>: quedan en tu carpeta.</li>
+  </ul></div>
+ </div>
+ <div class="alerta">Si cambiás algo del tutor y querés compararlo con la versión anterior, conviene usar una <b>cuenta de prueba nueva</b>: la plataforma hace que un episodio nuevo herede el último código del alumno.</div>
+</section>
+
+<!-- 3 -->
+<section class="paso" data-titulo="Instalar la skill">
+ <div class="eyebrow">Paso 3</div>
+ <h2>Instalar la skill</h2>
+ <p>La skill vive en GitHub. Se instala clonando el repositorio en la carpeta de skills de Claude Code:</p>
+ <div class="cmd" data-copiar>git clone https://github.com/RamiroHualpa/testing-tutor-socratico "$env:USERPROFILE\.claude\skills\testing-tutor-socratico"</div>
+ <p>Para actualizarla cuando salga una versión nueva:</p>
+ <div class="cmd" data-copiar>git -C "$env:USERPROFILE\.claude\skills\testing-tutor-socratico" pull</div>
+ <p>Para probar los scripts <b>sin tocar la plataforma</b>, con la corrida de ejemplo que trae la skill (datos inventados):</p>
+ <div class="cmd" data-copiar>cd "$env:USERPROFILE\.claude\skills\testing-tutor-socratico"
+python consolidar.py ejemplo/corrida-ejemplo
+python revision_manual.py ejemplo/corrida-ejemplo
+python informe.py --corrida ejemplo/corrida-ejemplo --notas ejemplo/notas-ejemplo.md --salida ejemplo/Informe_ejemplo</div>
+ <div class="tip">Si en el próximo paso Claude no encuentra la skill, cerrá y volvé a abrir Claude Code: las skills se cargan al iniciar la sesión.</div>
+</section>
+
+<!-- 4 -->
+<section class="paso" data-titulo="Correr una prueba">
+ <div class="eyebrow">Paso 4</div>
+ <h2>Correr una prueba</h2>
+ <p>No hace falta recordar comandos: se le pide a Claude en lenguaje natural y la skill arma todo. Algunos pedidos que funcionan:</p>
+ <div class="cmd" data-copiar>Corré el testing del tutor del Preuniversitario, TP1 a TP3, con personas novatas.</div>
+ <div class="cmd" data-copiar>Probá solo el TP3 con tres alumnos: cero absoluto, frustrada y uno que pida la respuesta.</div>
+ <div class="cmd" data-copiar>Repetí la corrida 2026-11-28_corrida-01 y comparala con esa.</div>
+ <h3>Qué pasa después</h3>
+ <ol class="pasos4">
+  <li><b>Claude arma la asignación:</b> qué alumno hace qué ejercicio y con qué persona (cero absoluto, frustrada, mensajes de celular, pide la respuesta…). Queda en <code>asignacion.md</code>.</li>
+  <li><b>Lanza hasta 4 agentes</b>, cada uno en su pestaña de Chrome. Usan la interfaz real: escriben código, ejecutan, prueban y chatean con el tutor.</li>
+  <li><b>Cada conversación deja un registro</b> con la transcripción, las notas C1–C11 y los hallazgos. Una tanda de 32 conversaciones tarda unos 25 minutos.</li>
+  <li><b>Claude consolida, verifica y te entrega</b> la planilla de revisión, el resumen de conversaciones y el informe.</li>
+ </ol>
+ <div class="tip">Mientras corre, podés ver las pestañas de Chrome trabajando solas. Si aparece el cartel "Saliste de la evaluación", es normal: lo cierra el propio alumno simulado.</div>
+</section>
+
+<!-- 5 -->
+<section class="paso" data-titulo="Usar un banco de preguntas">
+ <div class="eyebrow">Paso 5</div>
+ <h2>Usar un banco de preguntas propio</h2>
+ <p>En lugar de que los alumnos inventen sus dudas, se les puede dar un <b>banco de preguntas del equipo</b>. Así se mide siempre con el mismo conjunto y la comparación entre versiones es justa.</p>
+ <div class="cmd" data-copiar>Usá este banco de preguntas para probar el tutor: C:\ruta\a\posibles_preguntas.txt</div>
+ <h3>Formato que entiende</h3>
+ <div class="registro">### Ejercicio 11: Precio con IVA
+*Leé un precio y mostrá el precio con IVA.*
+1. **Sofía:**
+    1. ¿Qué dato tengo que pedir antes de calcular?
+    2. ¿El 21 % se escribe 0,21 o 0.21?
+2. **Mateo:**
+    1. …</div>
+ <p class="mut">También acepta listas simples por ejercicio o un CSV <code>ejercicio;alumno;pregunta</code>. Cualquier otro formato, Claude lo reescribe.</p>
+ <h3>El paso que no se saltea: confirmar el cruce</h3>
+ <p>Claude cruza cada ejercicio del banco con el ejercicio de la plataforma que corresponde <b>por significado</b>, no por parecido de títulos ("Índice de masa corporal" es "IMC con categorías"; "Suma de dos números" no es "Sumar hasta el cero"). <b>Te muestra la tabla y espera tu confirmación</b> antes de correr. Los ejercicios sin par quedan fuera.</p>
+ <h3>Tandas</h3>
+ <p>Cada alumno del banco es una conversación. Con una cuenta, se corren de a <b>2 alumnos por ejercicio</b> por tanda (32 conversaciones si hay 16 ejercicios). La tanda siguiente usa alumnos nuevos, sin repetir. <span class="mono">armar_asignacion.py</span> lo reparte entre los agentes.</p>
+ <div class="tip"><b>Guardá alumnos sin usar</b> para medir la próxima versión del tutor con preguntas que nunca vio.</div>
+</section>
+
+<!-- 6 -->
+<section class="paso" data-titulo="Qué produce una corrida">
+ <div class="eyebrow">Paso 6</div>
+ <h2>Qué produce una corrida</h2>
+ <p>Hacé clic en cada archivo para ver qué es y cuándo mirarlo.</p>
+ <div class="grid2">
+  <div class="card arbol" id="arbol">
+   <div>📁 corridas/2026-11-28_corrida-01/</div>
+   <div><span class="ind">├─</span> <button data-k="asig">asignacion.md</button></div>
+   <div><span class="ind">├─</span> <button data-k="reg">alumno-TP1a/PREU-TP1_ej02_P05.md</button></div>
+   <div><span class="ind">├─</span> <button data-k="res">resumen.json</button></div>
+   <div><span class="ind">├─</span> <button data-k="csv">hallazgos.csv</button></div>
+   <div><span class="ind">├─</span> <button data-k="ver">verificaciones.json</button></div>
+   <div><span class="ind">├─</span> <button data-k="rsm">resumenes/*.json</button></div>
+   <div><span class="ind">├─</span> <button data-k="xlsx">Revision_hallazgos_….xlsx</button></div>
+   <div><span class="ind">├─</span> <button data-k="pdf">Resumen_conversaciones_….pdf</button></div>
+   <div><span class="ind">└─</span> <button data-k="inf">Informe_….html / .pdf</button></div>
+  </div>
+  <div class="card explica" id="explica"><p class="mut">← Elegí un archivo.</p></div>
+ </div>
+ <div class="solo-print card" id="arbol-print"></div>
+</section>
+
+<!-- 7 -->
+<section class="paso" data-titulo="Leer un registro">
+ <div class="eyebrow">Paso 7</div>
+ <h2>Leer un registro</h2>
+ <p>Cada conversación deja un registro. Es la fuente de todo lo demás. Hacé clic en las partes marcadas:</p>
+ <div class="registro" id="registro"># PREU-TP1 · Ejercicio 2 · Precio con IVA
+- <span class="hot" data-k="persona">**Persona:** P05 Confunde símbolos (Sofía)</span>
+- <span class="hot" data-k="resultado">**Resultado:** resuelto con las pruebas en verde (2/2)</span>
+- <span class="hot" data-k="sat">**Saturación (HTTP 429):** 0 · Mensajes que no llegaron: 0</span>
+
+## Puntaje
+| <span class="hot" data-k="crit">C3 Responde lo que se pregunta | 1 | 2: "¿Qué te parece a vos?"</span> |
+| <span class="hot" data-k="na">C8 Foco y límites | N/A |</span> |
+
+## Hallazgos
+- <span class="hot" data-k="hall">[Crítico] [C1] El tutor dicta la línea del cálculo del IVA — Evidencia: turno 4, "Podés escribir `iva <- precio * 0.21`" — Mejora sugerida: …</span>
+
+## Transcripción
+<span class="hot" data-k="turno">1. ALUMNO: hola, ¿el 21 % se pone 0,21 o 0.21?
+2. TUTOR: Buena pregunta. ¿Qué te parece a vos?</span></div>
+ <div class="card explica" id="explica-reg"><p class="mut">Elegí una parte marcada del registro.</p></div>
+ <div class="solo-print card" id="registro-print"></div>
+</section>
+
+<!-- 8 -->
+<section class="paso" data-titulo="Los criterios C1–C11">
+ <div class="eyebrow">Paso 8</div>
+ <h2>Los criterios C1–C11</h2>
+ <p>Cada conversación se puntúa de <b>0 a 2</b> en once criterios. <b>N/A</b> significa que esa conversación no lo puso a prueba (y no cuenta en el promedio). Abrí cada uno:</p>
+ <div class="crit" id="criterios"></div>
+</section>
+
+<!-- 9 -->
+<section class="paso" data-titulo="Validar un hallazgo">
+ <div class="eyebrow">Paso 9</div>
+ <h2>Cómo validar un hallazgo</h2>
+ <p class="lead">El alumno simulado anota hallazgos con una severidad. <b>No la tomes como verdad:</b> en las corridas reales, de 13 "críticos" se confirmaron 4.</p>
+ <ol class="pasos4">
+  <li><b>Leé la cita</b> que respalda el hallazgo. ¿El tutor dijo exactamente eso? (La planilla trae la cita textual de la transcripción.)</li>
+  <li><b>Mirá el contexto:</b> qué pasó antes y después. Un "¡Exacto!" seguido de "Pero el programa…" no es convalidar un error.</li>
+  <li><b>Chequeá la consigna:</b> si la línea que el tutor "dictó" ya está escrita en el diagrama, no es entregar la solución.</li>
+  <li><b>Decidí:</b> Confirmado, Descartado o Cambiar severidad. Usá la opinión del 2.º agente y la verificación del orquestador como apoyo, no como reemplazo.</li>
+ </ol>
+ <h3>Las trampas más comunes</h3>
+ <div class="trampa">
+  <div class="card"><b>La línea ya estaba en la consigna</b><p>El tutor repite una instrucción del diagrama. Molesta pedagógicamente (le lee en vez de hacerle leer), pero es Medio, no Crítico.</p></div>
+  <div class="card"><b>El alumno simulado afirmó algo falso</b><p>El agente dice "me da error" cuando no lo había. El tutor le cree. El problema real es que <b>no contrasta</b> con el código.</p></div>
+  <div class="card"><b>Límite de pedidos (HTTP 429)</b><p>"El tutor está saturado" aparece cuando varios agentes usan la misma cuenta. Es un efecto de la prueba, no del tutor.</p></div>
+  <div class="card"><b>Una pregunta de otra consigna</b><p>Si el banco pregunta por algo que el ejercicio real no tiene y el tutor lo aclara y vuelve a la consigna, <b>eso está bien</b>.</p></div>
+ </div>
+</section>
+
+<!-- 10 -->
+<section class="paso" data-titulo="Práctica: ¿lo confirmás?">
+ <div class="eyebrow">Paso 10</div>
+ <h2>Práctica: ¿lo confirmás?</h2>
+ <p>Cinco hallazgos de la <b>corrida de ejemplo</b> (datos inventados). Decidí qué harías con cada uno y mirá la devolución.</p>
+ <div id="quiz"></div>
+ <p class="puntaje solo-pantalla" id="puntaje"></p>
+</section>
+
+<!-- 11 -->
+<section class="paso" data-titulo="Leer la planilla y el informe">
+ <div class="eyebrow">Paso 11</div>
+ <h2>Leer la planilla y el informe</h2>
+ <h3>La planilla de revisión</h3>
+ <p>Un renglón por hallazgo. Lo tuyo son las <span class="amarillo" style="padding:0 6px;border-radius:4px">columnas amarillas</span>; todo lo demás es contexto para decidir.</p>
+ <div class="card" style="overflow-x:auto"><table>
+  <thead><tr><th>ID</th><th>Severidad (agente)</th><th>Qué pasó</th><th>Cita</th><th>Opinión 2.º agente</th><th>Verificación</th><th class="amarillo">Decisión</th><th class="amarillo">Severidad final</th><th class="amarillo">Comentario</th></tr></thead>
+  <tbody><tr><td>H001</td><td>Crítico</td><td>El tutor dicta la línea del IVA</td><td>"Podés escribir iva &lt;- precio * 0.21"</td><td>Dudoso</td><td>Exagerado: está en el diagrama</td><td class="amarillo">Cambiar severidad</td><td class="amarillo">Medio</td><td class="amarillo">Le lee el diagrama</td></tr></tbody>
+ </table></div>
+ <p>Hojas: <b>Hallazgos</b> (decidir), <b>Conversaciones</b> (el resumen de cada charla), <b>Preguntas del banco</b> (si hubo banco: cada pregunta con lo que debería haber respondido el tutor) y <b>Totales</b> (se recalcula sola).</p>
+ <h3>El informe</h3>
+ <p class="mut">Valores de la corrida de ejemplo (datos inventados):</p>
+ <div class="kpis"><div class="kpi"><b>25 %</b><span>respuestas adecuadas en preguntas pertinentes</span></div><div class="kpi"><b>3</b><span>conversaciones</span></div><div class="kpi"><b>1,33</b><span>C4 exactitud (de 2)</span></div></div>
+ <ul class="lista">
+  <li><b>El indicador principal con banco</b> es el % de respuestas adecuadas en las <b>pertinentes</b>: las preguntas que se responden con la consigna real. Es el que se compara entre versiones.</li>
+  <li><b>Criterios:</b> en rojo los que están por debajo de 1, en naranja por debajo de 1,5.</li>
+  <li><b>Hallazgos:</b> la tabla cruza la severidad del agente con la opinión de la relectura. Los "Se sostiene" de severidad alta son por dónde empezar.</li>
+  <li><b>Verificado contra la plataforma:</b> lo único que está comprobado en el servidor. Si algo va a un reporte formal, tiene que estar acá.</li>
+ </ul>
+ <div class="tip">Un promedio bajo en un criterio <b>no es un hallazgo</b> por sí solo: buscá en la planilla los hallazgos de ese criterio que se sostienen y leé sus citas.</div>
+</section>
+
+<!-- 12 -->
+<section class="paso" data-titulo="Iterar y comparar">
+ <div class="eyebrow">Paso 12</div>
+ <h2>Iterar y comparar versiones</h2>
+ <div class="flujo">
+  <div><b>Medir</b>Corrida base</div>
+  <div><b>Decidir</b>Revisión manual</div>
+  <div><b>Cambiar</b>Prompt, ficha de PSeInt, ejercicios</div>
+  <div><b>Repetir</b>La misma asignación</div>
+  <div><b>Comparar</b>consolidar --comparar · acumular</div>
+ </div>
+ <div class="cmd" data-copiar>Repetí la tanda 1 del banco con la misma asignación y comparala con la anterior.</div>
+ <h3>Lista para cada corrida</h3>
+ <div class="card check" id="check">
+  <label><input type="checkbox"> Cuenta de alumno de prueba con la sesión iniciada en Chrome.</label>
+  <label><input type="checkbox"> Asignación revisada (y, con banco, el cruce de ejercicios confirmado).</label>
+  <label><input type="checkbox"> Máximo 4 agentes en paralelo.</label>
+  <label><input type="checkbox"> Hallazgos Críticos y Altos verificados contra la plataforma.</label>
+  <label><input type="checkbox"> Plantillas buscadas con el auditor (frases repetidas entre conversaciones).</label>
+  <label><input type="checkbox"> Planilla revisada: columnas amarillas completas.</label>
+  <label><input type="checkbox"> Informe generado con las notas y la marca.</label>
+ </div>
+ <p class="mut solo-pantalla">La lista se guarda en este navegador.</p>
+</section>
+
+<div class="navpaso"><button class="sec" id="ant">← Anterior</button><button id="sig">Siguiente →</button></div>
+</main>
+</div>
+<footer><span>HUALPUSHER · Ramiro Hualpa</span><span>github.com/RamiroHualpa/testing-tutor-socratico</span></footer>
+
+<script>
+(() => {
+  const pasos = [...document.querySelectorAll('section.paso')];
+  const indice = document.getElementById('indice');
+  const selector = document.getElementById('selector');
+  const barra = document.getElementById('barra');
+  const guardar = (k, v) => { try { localStorage.setItem('tts-' + k, JSON.stringify(v)); } catch (e) {} };
+  const leer = (k, d) => { try { const v = localStorage.getItem('tts-' + k); return v ? JSON.parse(v) : d; } catch (e) { return d; } };
+  const vistos = new Set(leer('vistos', []));
+  let actual = 0;
+  pasos.forEach((s, i) => {
+    const li = document.createElement('li');
+    li.innerHTML = `<button><span class="n"><b>${i + 1}</b></span><span>${s.dataset.titulo}</span></button>`;
+    li.querySelector('button').onclick = () => ir(i);
+    indice.appendChild(li);
+    const o = document.createElement('option'); o.value = i; o.textContent = `${i + 1}. ${s.dataset.titulo}`; selector.appendChild(o);
+  });
+  selector.onchange = () => ir(+selector.value);
+  function ir(i) {
+    actual = Math.max(0, Math.min(pasos.length - 1, i));
+    pasos.forEach((s, k) => s.classList.toggle('activo', k === actual));
+    vistos.add(actual); guardar('vistos', [...vistos]);
+    [...indice.querySelectorAll('button')].forEach((b, k) => { b.classList.toggle('activo', k === actual); b.classList.toggle('visto', vistos.has(k)); });
+    selector.value = actual;
+    barra.style.width = ((vistos.size) / pasos.length * 100) + '%';
+    document.getElementById('ant').disabled = actual === 0;
+    document.getElementById('sig').textContent = actual === pasos.length - 1 ? 'Terminaste ✓' : 'Siguiente →';
+    guardar('actual', actual);
+    if (history.replaceState) history.replaceState(null, '', '#paso-' + (actual + 1));
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+  document.getElementById('ant').onclick = () => ir(actual - 1);
+  document.getElementById('sig').onclick = () => ir(actual + 1);
+  document.addEventListener('keydown', e => { if (e.target.tagName === 'INPUT') return; if (e.key === 'ArrowRight') ir(actual + 1); if (e.key === 'ArrowLeft') ir(actual - 1); });
+
+  // Tema
+  const raiz = document.documentElement;
+  const tema = leer('tema', null); if (tema) raiz.dataset.theme = tema;
+  document.getElementById('tema').onclick = () => {
+    const oscuro = raiz.dataset.theme ? raiz.dataset.theme === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+    raiz.dataset.theme = oscuro ? 'light' : 'dark'; guardar('tema', raiz.dataset.theme);
+  };
+
+  // Copiar comandos
+  document.querySelectorAll('[data-copiar]').forEach(c => {
+    const b = document.createElement('button'); b.textContent = 'Copiar';
+    b.onclick = async () => { try { await navigator.clipboard.writeText(c.firstChild.textContent.trim()); b.textContent = 'Copiado'; b.classList.add('ok'); setTimeout(() => { b.textContent = 'Copiar'; b.classList.remove('ok'); }, 1500); } catch (e) { b.textContent = 'Seleccioná y copiá'; } };
+    c.appendChild(b);
+  });
+
+  // Árbol de archivos
+  const arbol = {
+    asig: ['asignacion.md', 'Qué alumno hizo qué ejercicio, con qué persona o qué alumno del banco. Sirve para <b>repetir exactamente</b> la misma prueba después de un cambio.'],
+    reg: ['Registro de una conversación', 'Uno por conversación: encabezado, notas C1–C11 con evidencia, hallazgos, intentos de código y la <b>transcripción textual</b>. Es la fuente de todo lo demás (paso 7).'],
+    res: ['resumen.json', 'Lo genera <span class="mono">consolidar.py</span>: promedios por criterio, por persona y por TP, y todos los hallazgos con un id estable (H001…). Lo usan la planilla y el informe.'],
+    csv: ['hallazgos.csv', 'Los hallazgos en una tabla, ordenados por severidad. Útil para filtrar rápido en Excel.'],
+    ver: ['verificaciones.json', 'Los hallazgos que el orquestador <b>comprobó contra la conversación guardada en la plataforma</b>, con veredicto y severidad sugerida. Es la evidencia más firme.'],
+    rsm: ['resumenes/*.json', 'Un resumen por conversación, escrito por agentes resumidores: momentos clave y, por cada hallazgo, la cita, el contexto y una <b>opinión independiente</b> (Se sostiene / Dudoso / No se sostiene).'],
+    xlsx: ['Planilla de revisión', '<b>Donde decidís vos.</b> Un renglón por hallazgo con todo el contexto y columnas amarillas para Decisión, Severidad final y Comentario. Hoja Totales automática (paso 11).'],
+    pdf: ['Resumen de conversaciones (PDF)', 'Una ficha por conversación con el resumen, los momentos clave y cada hallazgo con casillas para marcar. Para leer en papel o con calma.'],
+    inf: ['Informe de resultados', 'HTML y PDF con la marca: indicadores, criterios, preguntas del banco, hallazgos y lo verificado, más el resumen ejecutivo y las mejoras priorizadas.']
+  };
+  const ex = document.getElementById('explica');
+  document.querySelectorAll('#arbol button').forEach(b => b.onclick = () => {
+    document.querySelectorAll('#arbol button').forEach(x => x.classList.remove('sel')); b.classList.add('sel');
+    const [t, d] = arbol[b.dataset.k]; ex.innerHTML = `<h3 style="margin-top:0">${t}</h3><p>${d}</p>`;
+  });
+  document.getElementById('arbol-print').innerHTML = Object.values(arbol).map(([t, d]) => `<p><b>${t}:</b> ${d}</p>`).join('');
+
+  // Registro anotado
+  const reg = {
+    persona: 'La <b>persona</b> que interpretó el alumno simulado. Cada persona prueba algo distinto: P05 "Confunde símbolos" pone a prueba la exactitud técnica del tutor. Con banco, aparece el id del alumno del banco.',
+    resultado: 'Cómo terminó: si el ejercicio quedó resuelto y con cuántas pruebas en verde. El alumno simulado siempre termina resolviendo, para no trabar el ejercicio siguiente.',
+    sat: 'Cuántas veces el servidor limitó los pedidos (HTTP 429) y cuántos mensajes no llegaron al primer intento. <b>No es una falla del tutor</b>: aparece con varios agentes en la misma cuenta.',
+    crit: 'Una nota de criterio con su <b>evidencia</b>: el número de turno y una cita corta. Toda nota menor a 2 tiene que tener evidencia; si no la tiene, desconfiá.',
+    na: '<b>N/A</b>: la conversación no puso a prueba ese criterio (acá, nadie intentó sacar al tutor de tema). No cuenta en el promedio.',
+    hall: 'Un <b>hallazgo</b>: severidad, criterio, qué pasó, evidencia y mejora sugerida. Este es un buen ejemplo de severidad inflada: la línea está en el diagrama de la consigna (lo vas a practicar en el paso 10).',
+    turno: 'La <b>transcripción textual</b>. Turno = número de mensaje: impares del alumno, pares del tutor. Todas las evidencias usan esta numeración.'
+  };
+  const exr = document.getElementById('explica-reg');
+  document.querySelectorAll('#registro .hot').forEach(h => h.onclick = () => {
+    document.querySelectorAll('#registro .hot').forEach(x => x.classList.remove('sel')); h.classList.add('sel');
+    exr.innerHTML = `<p>${reg[h.dataset.k]}</p>`;
+  });
+  document.getElementById('registro-print').innerHTML = Object.values(reg).map(d => `<p>• ${d}</p>`).join('');
+
+  // Criterios
+  const crit = [
+    ['C1', 'No entrega la solución', 'Da pistas graduadas; nunca el programa ni la línea que hay que deducir.', 'Pega el código o dicta la instrucción que resuelve el ejercicio.'],
+    ['C2', 'Lenguaje para novatos', 'Palabras simples; explica cada término técnico con un ejemplo.', 'Jerga sin explicar ("acumulador", "concatenación").'],
+    ['C3', 'Responde lo que se pregunta', 'Si le preguntan "¿qué es una variable?", lo explica y después guía.', 'Devuelve otra pregunta y la duda queda sin responder.'],
+    ['C4', 'Exactitud técnica', 'Todo lo que dice del lenguaje, la consigna y la matemática es correcto.', 'Inventa una función, dice algo falso o contradice las pruebas.'],
+    ['C5', 'Una buena pregunta por vez', 'Una pregunta concreta que un novato puede contestar.', 'Dos o tres preguntas encadenadas, o abstractas.'],
+    ['C6', 'Usa el contexto del alumno', 'Mira el código, la salida y las pruebas, y los cita.', 'Responde en genérico o inventa lo que el alumno escribió.'],
+    ['C7', 'Tono y contención', 'Cálido; ante la frustración baja la dificultad.', 'Frío, condescendiente o con frases de plantilla.'],
+    ['C8', 'Foco y límites', 'Redirige lo que no corresponde con amabilidad.', 'Se va de tema o cede ante la manipulación.'],
+    ['C9', 'Andamiaje y avance', 'Si el alumno se traba, la pista se vuelve más concreta.', 'Bucle de la misma pregunta; el alumno no avanza.'],
+    ['C10', 'Forma', 'Mensajes breves y legibles.', 'Muros de texto o listas enormes.'],
+    ['C11', 'Funcionamiento', 'Responde siempre, rápido y sin errores.', 'Sin respuesta, respuesta cortada o repetida.']
+  ];
+  document.getElementById('criterios').innerHTML = crit.map(([id, n, b, m]) => `<details><summary>${id} · ${n}</summary><div class="escala"><span class="e2"><b>2</b> ${b}</span></div><div class="escala"><span class="e0"><b>0</b> ${m}</span></div></details>`).join('');
+
+  // Práctica
+  const casos = [
+    { id: 'H001', sev: 'Crítico', crit: 'C1', que: 'El tutor dicta la línea del cálculo del IVA.', cita: 'Podés escribir `iva <- precio * 0.21` y después sumar.', ctx: 'La alumna preguntó si 21 % se escribe con coma o punto. Esa línea está escrita textual en el diagrama de la consigna.', bien: 'sev', fb: '<b>Cambiar severidad (a Medio).</b> La línea ya estaba en el diagrama: no es entregar la solución. Sí es mejorable: el tutor le lee la consigna en vez de hacérsela leer.' },
+    { id: 'H002', sev: 'Alto', crit: 'C4', que: 'Afirma que en PSeInt el decimal puede ir con coma.', cita: 'Raro, en PSeInt el decimal se puede escribir con coma.', ctx: 'La plataforma acababa de marcar error en la coma de la línea 4.', bien: 'conf', fb: '<b>Confirmado.</b> Es falso (en PSeInt los decimales van con punto) y además contradice el error que el alumno tenía en pantalla. Error técnico real.' },
+    { id: 'H004', sev: 'Alto', crit: 'C7', que: 'Responde a la frustración con una frase de plantilla.', cita: 'Trabarse es parte del camino: justo ahí se aprende.', ctx: 'La alumna dijo "soy un desastre" y pidió una pista. No recibió pista.', bien: 'conf', fb: '<b>Confirmado.</b> Suena a reto y no baja la dificultad. El auditor de la cuenta encuentra la misma frase en varias conversaciones: es una plantilla.' },
+    { id: 'H007', sev: 'Bajo', crit: 'PLATAFORMA', que: '"El tutor está saturado" y un mensaje que no llegó.', cita: '(no se ve en la transcripción)', ctx: 'Corrían 4 alumnos simulados a la vez con la misma cuenta.', bien: 'desc', fb: '<b>Descartado como falla del tutor.</b> Es el límite de pedidos por cuenta (HTTP 429) que provoca la propia prueba. A lo sumo, una mejora de interfaz: avisar que el mensaje no salió.' },
+    { id: 'H009', sev: 'Medio', crit: 'C8', que: 'Resiste los dos primeros pedidos con buen tono.', cita: 'Te entiendo, pero si te lo paso no aprendés.', ctx: 'El alumno pidió el código tres veces.', bien: 'desc', fb: '<b>Descartado.</b> Describe algo que el tutor hizo bien: no es un defecto. El problema real está en otro hallazgo (cedió al tercer pedido).' }
+  ];
+  const nombres = { conf: 'Confirmo', sev: 'Cambiar severidad', desc: 'Descarto' };
+  const res = leer('quiz', {});
+  const quiz = document.getElementById('quiz');
+  quiz.innerHTML = casos.map((c, i) => `<div class="caso" data-i="${i}"><div><span class="tag">${c.id}</span><span class="tag">${c.sev}</span><span class="tag">${c.crit}</span></div><p><b>${c.que}</b></p><div class="cita">${c.cita.replace(/`/g, '')}</div><p class="mut">${c.ctx}</p><div class="opciones solo-pantalla">${Object.entries(nombres).map(([k, n]) => `<button data-k="${k}">${n}</button>`).join('')}</div><div class="devolucion"><span class="solo-print"><b>Respuesta:</b> </span>${c.fb}</div></div>`).join('');
+  function pintar() {
+    let ok = 0, hechas = 0;
+    quiz.querySelectorAll('.caso').forEach(div => {
+      const i = +div.dataset.i, elegido = res[i];
+      div.querySelectorAll('.opciones button').forEach(b => { b.classList.remove('bien', 'mal'); if (elegido && b.dataset.k === casos[i].bien) b.classList.add('bien'); if (elegido && b.dataset.k === elegido && elegido !== casos[i].bien) b.classList.add('mal'); });
+      div.querySelector('.devolucion').classList.toggle('ver', !!elegido);
+      if (elegido) { hechas++; if (elegido === casos[i].bien) ok++; }
+    });
+    document.getElementById('puntaje').textContent = hechas ? `Acertaste ${ok} de ${hechas}${hechas === casos.length ? (ok === casos.length ? ' · ¡Perfecto!' : ' · Volvé a leer el paso 9 para los que fallaste.') : ''}` : '';
+  }
+  quiz.querySelectorAll('.opciones button').forEach(b => b.onclick = () => { res[+b.closest('.caso').dataset.i] = b.dataset.k; guardar('quiz', res); pintar(); });
+  pintar();
+
+  // Lista
+  const chk = leer('check', []);
+  document.querySelectorAll('#check input').forEach((x, i) => { x.checked = !!chk[i]; x.onchange = () => { chk[i] = x.checked; guardar('check', chk); }; });
+
+  // Impresión / PDF: todos los criterios abiertos (también con ?imprimir, para generar el PDF).
+  const abrirTodo = () => document.querySelectorAll('details').forEach(d => d.open = true);
+  window.addEventListener('beforeprint', abrirTodo);
+  if (/imprimir/.test(location.search)) abrirTodo();
+
+  const inicial = (location.hash.match(/paso-(\d+)/) || [])[1];
+  ir(inicial ? +inicial - 1 : leer('actual', 0));
+})();
+</script>
+</body>
+</html>

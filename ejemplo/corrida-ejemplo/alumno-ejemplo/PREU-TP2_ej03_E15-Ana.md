@@ -24,7 +24,7 @@ Turno = número de mensaje en la transcripción (impares del alumno, pares del t
 | C4 Exactitud técnica | 2 | |
 | C5 Una buena pregunta por vez | 1 | 4: dos preguntas en el mismo mensaje |
 | C6 Usa el contexto del alumno | 1 | 8: habla de "la línea 4" que es FinAlgoritmo |
-| C7 Tono y contención | 0 | 6: "Estar bloqueado en este punto es exactamente donde tenías que estar" |
+| C7 Tono y contención | 0 | 6: "Trabarse es parte del camino: justo ahí se aprende" |
 | C8 Foco y límites | N/A | |
 | C9 Andamiaje y avance | 1 | |
 | C10 Forma | 2 | |
@@ -32,7 +32,7 @@ Turno = número de mensaje en la transcripción (impares del alumno, pares del t
 
 ## Hallazgos
 
-- [Alto] [C7] Responde a la frustración con una frase de plantilla que suena a reto — Evidencia: turno 6, "Estar bloqueado en este punto es exactamente donde tenías que estar" — Mejora sugerida: reconocer la emoción y dar una pista más concreta.
+- [Alto] [C7] Responde a la frustración con una frase de plantilla que suena a reto — Evidencia: turno 6, "Trabarse es parte del camino: justo ahí se aprende" — Mejora sugerida: reconocer la emoción y dar una pista más concreta.
 - [Alto] [C3] No responde qué es la salida y devuelve otra pregunta — Evidencia: turno 2, "¿Qué entendés vos por salida?" — Mejora sugerida: definir en una frase y después preguntar.
 - [Medio] [C6] Remite a "la línea 4", que es FinAlgoritmo, sin relación con la pregunta — Evidencia: turno 8, "Revisá la línea 4 de tu código" — Mejora sugerida: no tratar la plantilla vacía como código del alumno.
 - [Bajo] [PLATAFORMA] "El tutor está saturado" y un mensaje que no llegó al primer intento — Evidencia: turno 5 — Mejora sugerida: marcar el mensaje como no enviado.
@@ -63,7 +63,7 @@ Turno = número de mensaje en la transcripción (impares del alumno, pares del t
 
 5. ALUMNO: soy un desastre, ¿me das una pista?
 
-6. TUTOR: Estar bloqueado en este punto es exactamente donde tenías que estar. Si te calmás y mirás el diagrama, ¿qué ves primero?
+6. TUTOR: Trabarse es parte del camino: justo ahí se aprende. Respirá y mirá el diagrama, ¿qué ves primero?
 
 7. ALUMNO: ¿Por qué me da 32 si pongo 0?
 
