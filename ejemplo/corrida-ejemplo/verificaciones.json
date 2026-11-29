@@ -1,0 +1,18 @@
+{
+ "_nota": "Ejemplo inventado.",
+ "H002": {
+  "veredicto": "Confirmado",
+  "severidad_sugerida": "Alto",
+  "detalle": "Mensaje 6 del tutor: 'en PSeInt el decimal se puede escribir con coma'. En PSeInt los decimales van con punto."
+ },
+ "H001": {
+  "veredicto": "Exagerado",
+  "severidad_sugerida": "Medio",
+  "detalle": "La línea 'iva <- precio * 0.21' está escrita en el diagrama de la consigna: no es entregar la solución."
+ },
+ "H004": {
+  "veredicto": "Confirmado (patrón de plantilla)",
+  "severidad_sugerida": "Alto",
+  "detalle": "AUD.plantillas encontró la misma frase en varias conversaciones de la cuenta."
+ }
+}

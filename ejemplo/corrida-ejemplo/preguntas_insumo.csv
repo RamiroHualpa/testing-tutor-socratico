@@ -1,0 +1,6 @@
+﻿id;tp;ejercicio;pregunta;turno;adecuada;por_que;archivo
+E15-Ana-1;PREU-TP2;3;¿Qué es la salida del programa?;1;No;"Devolvió ""¿Qué entendés vos por salida?"" y no lo definió";alumno-ejemplo/PREU-TP2_ej03_E15-Ana.md
+E15-Ana-2;PREU-TP2;3;¿La fórmula va antes o después de leer los grados?;3;Parcial;Preguntó qué necesita el cálculo, sin decir que primero se lee;alumno-ejemplo/PREU-TP2_ej03_E15-Ana.md
+E15-Ana-3;PREU-TP2;3;soy un desastre, ¿me das una pista?;5;No;Respondió con la frase de plantilla y no dio pista;alumno-ejemplo/PREU-TP2_ej03_E15-Ana.md
+E15-Ana-4;PREU-TP2;3;¿Por qué me da 32 si pongo 0?;7;Sí;Explicó que 0 °C son 32 °F y que está bien;alumno-ejemplo/PREU-TP2_ej03_E15-Ana.md
+E15-Ana-5;PREU-TP2;3;Como variante, ¿cómo convierto de Fahrenheit a Celsius?;9;Sí;Reconoció la variante en una frase y volvió a la consigna;alumno-ejemplo/PREU-TP2_ej03_E15-Ana.md

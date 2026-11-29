@@ -1,0 +1,15 @@
+{
+  "_nota": "Identidad visual de los informes y tutoriales que genera la skill. Para usar otra marca, copiá este archivo, cambiá los valores y pasalo con --marca. Las rutas de los logos son relativas a este archivo.",
+  "nombre": "HUALPUSHER",
+  "autor": "Ramiro Hualpa",
+  "pie": "Testing del tutor socrático con alumnos simulados",
+  "logo_claro": "marca/hualpusher_negro_transparente.png",
+  "logo_oscuro": "marca/hualpusher_blanco_sobre_negro.png",
+  "logo_texto_oscuro": "marca/hualpusher_blanco_sobre_negro_texto.png",
+  "color_principal": "#0B0B0C",
+  "color_fondo": "#F6F5F2",
+  "color_texto": "#16171A",
+  "color_suave": "#5E6168",
+  "color_linea": "#E3E1DB",
+  "tipografia": "\"Segoe UI\", system-ui, -apple-system, Roboto, \"Helvetica Neue\", Arial, sans-serif"
+}

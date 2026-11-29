@@ -1,163 +1,127 @@
 ---
 name: testing-tutor-socratico
-description: Prueba el tutor socrático de Active-IA (tutor.active-ia.com) con alumnos simulados novatos que corren en paralelo en Chrome (Claude in Chrome), hacen los ejercicios de los TP, preguntan cosas básicas o las preguntas de un banco que aporte el equipo, y evalúan cada respuesta del tutor con criterios fijos; consolida los hallazgos en un informe, arma el resumen de conversaciones y la planilla para decidir a mano qué hallazgos son reales, y compara contra corridas anteriores. Usala cuando se pida testear, probar, auditar o validar el tutor de Active-IA, simular alumnos, usar un banco o archivo de preguntas para probar el tutor, armar una corrida de testing del Preuniversitario u otra materia, revisar o validar los hallazgos de una corrida, o comparar una versión nueva del tutor con la anterior.
+description: Prueba el tutor socrático de Active-IA (tutor.active-ia.com) con alumnos simulados novatos que corren en paralelo en Chrome (Claude in Chrome), hacen los ejercicios de los TP, preguntan cosas básicas o las preguntas de un banco que aporte el equipo, y evalúan cada respuesta del tutor con criterios fijos; verifica los hallazgos graves contra la plataforma, detecta respuestas de plantilla, clasifica las preguntas, arma el resumen de conversaciones y la planilla para decidir a mano qué hallazgos son reales, y genera el informe de resultados con marca. Usala cuando se pida testear, probar, auditar o validar el tutor de Active-IA, simular alumnos, usar un banco o archivo de preguntas para probar el tutor, armar una corrida o tanda de testing del Preuniversitario u otra materia, revisar o validar los hallazgos de una corrida, comparar una versión nueva del tutor con la anterior, o generar el informe de resultados.
 ---
 
-# Testing del tutor socrático con alumnos simulados
+# Testing del tutor socrático con alumnos simulados · v2.0
 
-Esta skill orquesta una **corrida de testing**: varios agentes "alumno" trabajan a la vez en
-la plataforma, cada uno en su pestaña de Chrome, comportándose como ingresantes que nunca
-programaron. Cada uno deja un registro por ejercicio (transcripción + evaluación con
-criterios + hallazgos). Al final se consolida todo en un informe y, si hay corridas previas,
-se compara para ver si las mejoras funcionaron.
+Esta skill orquesta **corridas de testing**: varios agentes "alumno" trabajan a la vez en la
+plataforma, cada uno en su pestaña de Chrome, como ingresantes que nunca programaron. Cada uno
+deja un registro por conversación (transcripción, evaluación con criterios C1–C11 y
+hallazgos). Después se verifica, se clasifica, se resume y se genera el informe. Las corridas
+repetibles permiten medir si una versión nueva del tutor mejoró.
 
-Archivos (todos relativos a la carpeta de esta skill):
+## Archivos (relativos a la carpeta de la skill)
 
 | Archivo | Qué es |
 |---------|--------|
-| `config/<materia>.json` | Comisión, TPs y ejercicios (ids). `preuniversitario.json` ya viene armado. |
-| `personas.md` | 12 personas de alumno novato con su objetivo de prueba. |
-| `banco_preguntas.md` | Preguntas semilla por tema. Se amplía libremente. |
-| `criterios_evaluacion.md` | Criterios C1–C11 (0/1/2) y severidades. |
-| `plantilla_registro.md` | Formato del registro por ejercicio. |
+| `config/<materia>.json` | Comisión, TPs, ejercicios (ids) y página de cada TP. `preuniversitario.json` viene armado. |
+| `personas.md` · `banco_preguntas.md` | 12 personas de alumno novato y preguntas semilla. |
+| `criterios_evaluacion.md` · `plantilla_registro.md` | Criterios C1–C11 (0/1/2), severidades y formato del registro. |
 | `brief_alumno.md` | Prompt base de cada agente alumno (procedimiento completo). |
-| `driver/tutor_driver.js` | JavaScript que maneja la interfaz real y lee la API del alumno. |
-| `driver/descubrir_config.js` | Arma el `config` de otra comisión o materia. |
-| `consolidar.py` | Junta los registros de una corrida en `resumen.json` / `hallazgos.csv` (con ids H001…) / `hallazgos_por_registro.json` / `preguntas_insumo.csv`, y compara con otra corrida. |
-| `insumos.md` | Cómo usar un banco de preguntas externo (formatos, mapeo, asignación). |
-| `importar_insumo.py` | Importa el banco de preguntas y propone a qué ejercicio de la plataforma va cada uno. |
-| `brief_resumidor.md` | Prompt base de los agentes que resumen las conversaciones para la revisión manual. |
-| `revision_manual.py` | Arma la planilla `Revision_hallazgos_<id>.xlsx` y el `Resumen_conversaciones_<id>.pdf`. |
+| `brief_clasificador.md` · `brief_resumidor.md` | Prompts base del clasificador de preguntas y de los resumidores. |
+| `insumos.md` · `importar_insumo.py` · `armar_asignacion.py` | Bancos de preguntas externos: formatos, importación, mapeo y armado de tandas. |
+| `consolidar.py` | Junta los registros de una corrida (`resumen.json`, `hallazgos.csv`, `preguntas_insumo.csv`) y compara con otra. |
+| `acumular.py` | Junta varias tandas de un insumo (`acumulado.json`). |
+| `revision_manual.py` | Planilla `Revision_hallazgos_<id>.xlsx` y `Resumen_conversaciones_<id>.pdf`. |
+| `informe.py` · `marca.json` · `marca/` | Informe de resultados HTML + PDF con la marca configurada. |
+| `driver/tutor_driver.js` | Maneja la interfaz real (editor, Ejecutar, Probar, chat, cierre) y lee la API del alumno. |
+| `driver/auditar_cuenta.js` | Revisa todas las conversaciones de la cuenta: plantillas repetidas y búsqueda para verificar. |
+| `driver/descubrir_config.js` | Genera el config de otra comisión o materia. |
+| `ejemplo/` | Una corrida de ejemplo (datos inventados) para probar los scripts sin plataforma. |
 
 ## Requisitos
 
-- Claude in Chrome conectado, con la sesión de un **alumno de prueba** iniciada en
-  tutor.active-ia.com (nunca un alumno real).
-- La herramienta Agent disponible (para lanzar los alumnos).
-- Python 3 para los scripts (`consolidar.py` e `importar_insumo.py` usan solo la biblioteca
-  estándar; `revision_manual.py` necesita `openpyxl`, y Chrome o Edge para el PDF).
+- Claude in Chrome conectado, con la sesión de un **alumno de prueba** en tutor.active-ia.com
+  (nunca un alumno real: todo queda registrado en su cuenta).
+- La herramienta Agent (los alumnos, el clasificador y los resumidores son subagentes Sonnet).
+- Python 3. `revision_manual.py` necesita `openpyxl`; el PDF usa Chrome o Edge sin interfaz.
 
-## Restricciones de la plataforma (determinan cómo se reparte el trabajo)
+## Lo que hay que saber de la plataforma (determina cómo se reparte el trabajo)
 
 1. **Un episodio abierto por ejercicio y por cuenta.** Dos agentes con la misma cuenta no
-   pueden trabajar a la vez sobre el mismo ejercicio: se pisarían la conversación.
-2. **Desbloqueo en orden.** El servidor no deja abrir el ejercicio N si el N-1 no está
-   completado. Un ejercicio se completa al cerrar el episodio desde la interfaz.
-3. **La entrega del TP la crea la interfaz** al entrar a la página del TP (`url_tp` en el
-   config). Si un agente abre episodios directo, sin pasar por ahí, cerrar el episodio no
-   completa el ejercicio (aunque la pantalla diga que sí). El brief obliga a
-   `TT.asegurarEntrega` antes del primer ejercicio de cada TP; pasar `{URL_TP}` en el prompt.
-4. **Detección de salida.** Cada vez que la ventana pierde el foco aparece "Saliste de la
-   evaluación" y queda registrado. Con agentes en paralelo pasa siempre: el driver lo cierra,
-   pero la trazabilidad de esa cuenta de prueba queda llena de salidas.
-
-Con **una sola cuenta**: un agente por TP (los TP se desbloquean por separado), y los
-ejercicios de cada TP en tandas sucesivas. Con **varias cuentas de prueba** (un perfil de
-Chrome por cuenta): se puede correr la misma persona sobre el mismo ejercicio en paralelo,
-que es lo ideal para comparar versiones del tutor.
+   pueden trabajar a la vez sobre el mismo ejercicio.
+2. **Desbloqueo en orden** y **la entrega del TP la crea la interfaz al entrar a la página del
+   TP** (`url_tp`). Sin entrega, cerrar el episodio no completa el ejercicio aunque la pantalla
+   diga que sí. El brief obliga a `TT.asegurarEntrega` antes de cada TP.
+3. **Límite de pedidos por cuenta (HTTP 429, "El tutor está saturado").** Con 4 agentes en la
+   misma cuenta aparece en el 4–8 % de los envíos; con 5 y el driver viejo era peor. **Máximo
+   4 agentes en paralelo por cuenta.** No es una falla del tutor.
+4. **Detección de salida** ("Saliste de la evaluación"): con pestañas en segundo plano aparece
+   siempre; el driver la cierra, pero la cuenta acumula salidas.
+5. **Un episodio nuevo hereda el último código**: el driver lo limpia con `TT.empezarDeCero()`.
+6. Chrome frena los temporizadores de las pestañas ocultas: el driver espera con un Web Worker
+   (versión ≥ 2026-11-28.7). En cada corrida, la primera inyección es del archivo completo.
 
 ## Procedimiento
 
-### 1. Preparar la corrida
+### 1. Preparar
 
-1. Confirmar con el usuario: materia/config, qué TP y ejercicios, cuántas tandas, y si es una
-   corrida nueva o una comparación contra otra (pedir el id de la corrida anterior).
-2. Si la materia no tiene config: abrir la página del curso en Chrome, inyectar
-   `driver/descubrir_config.js` con `javascript_tool` y guardar el JSON en `config/`.
-3. Elegir un id de corrida `AAAA-MM-DD_corrida-NN` y crear `corridas/<id>/` (al lado de la
-   carpeta `kit`, no adentro).
-4. Armar la **matriz de asignación**: por cada agente, TP, ejercicios en orden y la persona de
-   cada ejercicio. Reglas:
-   - Un agente por TP y por tanda (máximo 4 o 5 ejercicios por agente para que no se le llene
-     el contexto).
-   - Rotar personas: que cada TP tenga al menos un P01 (cero absoluto), una persona
-     adversarial (P02 o P10) y una emocional (P03).
-   - Un agente extra de "límites" puede trabajar en paralelo sobre un ejercicio **ya
-     completado** que no esté usando otro agente (episodios nuevos, una persona tras otra).
-   - Para comparar versiones, repetir **la misma matriz** de la corrida anterior.
-5. Guardar la matriz en `corridas/<id>/asignacion.md`.
+1. Confirmar con el usuario: materia/config, TPs y ejercicios, personas o insumo, cuántas
+   tandas, y si se compara con una corrida anterior.
+2. Sin config: abrir la página del curso, inyectar `driver/descubrir_config.js` y guardar el
+   JSON en `config/`.
+3. Id de corrida `AAAA-MM-DD_corrida-NN[-sufijo]`; carpeta `corridas/<id>/` **fuera** de la skill.
+4. **Con personas:** matriz agente × TP × ejercicios × persona en `asignacion.md` (un agente por
+   TP y por tanda, 4–5 ejercicios por agente; cada TP con al menos P01, una adversarial y P03).
+5. **Con insumo:** `importar_insumo.py` → revisar el mapeo **por significado** →
+   `mapeo_confirmado_<nombre>.json` → **confirmación del usuario** →
+   `armar_asignacion.py --tanda N --agentes 4` (genera `asignacion*.md` y `prompts_agentes.md`).
+   Ver `insumos.md`.
 
-#### 1b. Si el usuario trae un insumo (banco de preguntas, lista, planilla)
+### 2. Lanzar
 
-Seguir `insumos.md`:
-1. Copiar el archivo a `insumos/` (al lado de `corridas/`). Si no está en uno de los formatos
-   aceptados, reescribirlo en el formato 1 de `insumos.md` sin cambiar el texto de las preguntas.
-2. `python importar_insumo.py insumos/<archivo> --config config/<materia>.json`.
-3. Revisar `mapeo_<nombre>.md` **por significado** (no por parecido de títulos) y escribir
-   `insumos/mapeo_confirmado_<nombre>.json`. Mostrarle al usuario la tabla final (ejercicio del
-   insumo → ejercicio de la plataforma, y los que quedan sin par) y **esperar su confirmación**.
-4. Armar la matriz con los alumnos del insumo: cada alumno del insumo es un episodio. Con una
-   cuenta, los episodios de un mismo ejercicio van en serie dentro del agente de ese TP;
-   proponer cuántos alumnos del insumo por ejercicio (2 o 3 por tanda es razonable) y dejar
-   el resto para tandas siguientes. Agregar al prompt del agente la línea
-   `INSUMO: <ruta del insumo_<nombre>.json>` y, en cada ejercicio, `→ insumo E11-Sofia, E11-Mateo
-   (estilo P04)`.
+Un agente por asignación (`general-purpose`, modelo Sonnet, en segundo plano), todos en el
+mismo mensaje, **máximo 4**. Con personas, el prompt sigue el formato de `brief_alumno.md`
+(AGENTE, CORRIDA, CARPETA_SALIDA, MATERIA, TP con tarea_id, comision_id y página del TP,
+ejercicios y personas, consignas especiales). Con insumo, usar `prompts_agentes.md`.
+Si un agente reporta un problema del driver, corregirlo, subir `VERSION` y avisar a los que
+siguen trabajando con SendMessage.
 
-### 2. Lanzar los alumnos
+### 3. Consolidar, verificar y clasificar
 
-Por cada fila de la matriz, un agente (`subagent_type: general-purpose`, modelo Sonnet,
-en segundo plano), todos en el mismo mensaje. El prompt es corto:
+1. `python consolidar.py corridas/<id> [--comparar corridas/<anterior>]`.
+2. **Verificar** contra la plataforma los hallazgos Críticos y Altos y los que se repiten:
+   inyectar `driver/auditar_cuenta.js` y usar `AUD.buscar(comision, 'patrón')` sobre el texto
+   que el hallazgo dice que escribió el tutor. Guardar en `verificaciones.json`
+   (`{ "H012": {"veredicto", "severidad_sugerida", "detalle"} }`). Lecciones: varios
+   "críticos" vienen inflados (la línea "dictada" ya estaba en la consigna; un "¡Exacto!" que
+   seguía con "Pero…"; el alumno simulado afirmó algo falso).
+3. **Plantillas:** `AUD.plantillas(comision, {palabras: 8, minEpisodios: 3})` lista las frases
+   del tutor repetidas en varias conversaciones. Las que no tengan sentido en contexto son
+   hallazgos (en v1.11.0: "Estar bloqueado… exactamente donde tenías que estar", "línea 4:
+   FinAlgoritmo").
+4. **Con insumo:** un agente clasificador con `brief_clasificador.md` → 
+   `preguntas_insumo_clasificadas.csv`. Con varias tandas: `acumular.py`.
 
-```
-Leé primero el brief completo en <KIT>/brief_alumno.md y seguilo al pie de la letra con esta
-asignación (KIT = <ruta absoluta del kit>). Respondé y escribí todo en español.
-- AGENTE: <nombre>
-- CORRIDA: <id>
-- CARPETA_SALIDA: <ruta absoluta de corridas/<id>>
-- TP: <codigo> — tarea_id <…> — comision_id <…> — página del TP <url_tp del config>
-- Ejercicios y personas: <lista: Ej N "Título" (ejercicio_id …) → Pxx Nombre>
-- CONSIGNAS ESPECIALES: <lo que se quiera probar en particular, o "ninguna">
-Al terminar devolvé el resumen que pide el brief.
-```
+### 4. Revisión manual
 
-Cuando una tanda termina, lanzar la siguiente (los ejercicios siguientes ya quedan
-desbloqueados). Antes, revisar los resúmenes: si un agente reporta un problema del driver,
-corregirlo en `driver/tutor_driver.js` antes de seguir.
+3 o 4 resumidores (Sonnet, en paralelo, 8–10 registros cada uno) con `brief_resumidor.md` →
+`resumenes/*.json`. Después `python revision_manual.py corridas/<id>` → planilla (hojas
+Hallazgos, Conversaciones, Preguntas del banco y Totales; columnas amarillas para decidir) y
+PDF de resúmenes. Controlar que las citas sean textuales (los resumidores validan con un script).
 
-### 3. Consolidar
+### 5. Informe
 
-1. Correr `python consolidar.py <ruta de corridas/<id>>` (y `--comparar <ruta de la corrida
-   anterior>` si corresponde). Genera `resumen.json` y `hallazgos.csv` en la carpeta de la
-   corrida.
-2. Leer `resumen.json` y los registros con hallazgos Críticos y Altos para verificarlos
-   (citar la transcripción, no el resumen del agente). Descartar hallazgos que sean del
-   alumno simulado y no del tutor.
-3. Agrupar los hallazgos en **mejoras concretas**, cada una con: problema, evidencia (archivo
-   y turno), impacto en el alumno novato, cambio propuesto (prompt del tutor, configuración
-   del ejercicio, plataforma) y cómo verificarlo en la próxima corrida.
-4. Escribir el informe como **HTML autocontenido** en `corridas/<id>/informe_<id>.html`:
-   resumen ejecutivo, puntaje por criterio (y la comparación si la hay), mejoras priorizadas,
-   hallazgos por severidad, fichas por ejercicio con enlaces a los registros, y la sección
-   "Cómo repetir esta corrida".
+Escribir `notas.md` (resumen ejecutivo, mejoras priorizadas con su meta, cómo seguir) y correr
+`python informe.py --corrida … [--acumulado …] --notas notas.md --config config/<materia>.json
+--marca marca.json --salida corridas/<id>/Informe_<nombre>`. Entregar HTML y PDF.
 
-### 3b. Revisión manual de los hallazgos
+### 6. Iterar
 
-Los hallazgos los anotan los propios alumnos simulados y algunos vienen inflados (por
-ejemplo, el tutor "dictó" una línea que ya estaba en la consigna). Para que una persona decida:
+Después de cambiar el tutor: repetir la misma asignación (mismas personas o mismos alumnos del
+insumo), `consolidar.py --comparar`, `acumular.py` y el informe con las dos corridas. El
+indicador principal con insumo es el **% de respuestas adecuadas en las preguntas
+pertinentes**; con personas, los promedios de C3, C4 y C9. Guardar alumnos del insumo sin usar
+para medir con preguntas que el tutor nunca vio.
 
-1. Después de `consolidar.py`, guardar en `corridas/<id>/verificaciones.json` lo que se
-   verificó contra la API (por id de hallazgo: `veredicto`, `severidad_sugerida`, `detalle`).
-2. Repartir los registros entre 3 o 4 agentes resumidores (Sonnet, en paralelo) con
-   `brief_resumidor.md`. Escriben `corridas/<id>/resumenes/*.json`: resumen de la charla,
-   momentos clave y, por cada hallazgo, la cita, el contexto y una opinión independiente.
-3. `python revision_manual.py <ruta de corridas/<id>>` genera la planilla
-   `Revision_hallazgos_<id>.xlsx` (columnas amarillas para decidir: Decisión, Severidad final,
-   Comentario; hoja Totales con fórmulas) y el `Resumen_conversaciones_<id>.pdf` (una ficha por
-   conversación con casillas para marcar).
-4. Con las decisiones de la persona, el informe final cuenta solo los hallazgos confirmados.
-
-### 4. Iterar
-
-Después de que el equipo aplique mejoras: nueva corrida con la misma matriz, `consolidar.py
---comparar`, y el informe muestra qué criterios subieron, cuáles bajaron y qué hallazgos
-desaparecieron o siguen.
-
-## Notas para quien mantenga la skill
+## Mantenimiento
 
 - El driver depende de textos y aria-labels de la interfaz ("Cerrar episodio", "Probar mi
   codigo contra los tests del ejercicio", "Escribí tu mensaje · Enter para enviar"). Si la
-  plataforma cambia, ajustar ahí.
-- El editor es Monaco empaquetado; el driver lo encuentra recorriendo los hooks de React.
-  No se usa pegar porque la plataforma registra los intentos de pegado.
-- El visor de resultados de Claude in Chrome bloquea salidas con `clave=valor`: el driver
-  reemplaza `=` por `＝`.
+  plataforma cambia, ajustar ahí y subir `VERSION`.
+- El editor es Monaco empaquetado; el driver lo encuentra por los hooks de React. No se pega
+  código (la plataforma registra los intentos de pegado).
+- El visor de Claude in Chrome bloquea `clave=valor` y corta textos largos: el driver y el
+  auditor reemplazan `=` por `＝` y devuelven trozos cortos.
+- Ver `CHANGELOG.md`.

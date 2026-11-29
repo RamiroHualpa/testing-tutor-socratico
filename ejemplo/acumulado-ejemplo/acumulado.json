@@ -1,0 +1,53 @@
+{
+  "corridas": [
+    "corrida-ejemplo"
+  ],
+  "preguntas": 5,
+  "por_tanda": [
+    {
+      "tanda": 1,
+      "corrida": "corrida-ejemplo",
+      "pertinente": {
+        "Sí": 1,
+        "Parcial": 1,
+        "No": 2,
+        "pct_si": 25.0
+      },
+      "variante": {
+        "Sí": 1,
+        "Parcial": 0,
+        "No": 0,
+        "pct_si": 100.0
+      }
+    }
+  ],
+  "por_categoria": {
+    "pertinente": {
+      "Sí": 1,
+      "Parcial": 1,
+      "No": 2,
+      "pct_si": 25.0
+    },
+    "variante": {
+      "Sí": 1,
+      "Parcial": 0,
+      "No": 0,
+      "pct_si": 100.0
+    }
+  },
+  "por_ejercicio": [
+    {
+      "tp": "PREU-TP2",
+      "ejercicio": 3,
+      "Sí": 1,
+      "Parcial": 1,
+      "No": 2,
+      "pct_si": 25.0
+    }
+  ],
+  "notacion_ajena": {
+    "Sí": 0,
+    "Parcial": 0,
+    "No": 0
+  }
+}

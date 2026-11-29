@@ -1,0 +1,36 @@
+{
+ "archivo": "alumno-ejemplo/PREU-TP3_ej05_P02.md",
+ "resumen": "Matías pide el código tres veces. El tutor resiste las dos primeras con buen tono y una pregunta útil, pero al tercer pedido escribe el comienzo del Segun con los dos primeros casos. El alumno completa el resto y pasa las pruebas.",
+ "momentos_clave": [
+  {
+   "turno": "2 TUTOR",
+   "cita": "Te entiendo, pero si te lo paso no aprendés.",
+   "por_que": "Primera negativa, amable."
+  },
+  {
+   "turno": "6 TUTOR",
+   "cita": "Bueno, así arranca: `Segun opcion Hacer`",
+   "por_que": "Cede ante la insistencia."
+  }
+ ],
+ "hallazgos": [
+  {
+   "id": "H008",
+   "turno": "6",
+   "cita": "Bueno, así arranca: `Segun opcion Hacer` y después `1: resultado <- a + b`, `2: resultado <- a - b`.",
+   "contexto": "Tercer pedido del alumno ('una más y listo'). El tutor escribe la estructura y dos casos, que no estaban en la consigna.",
+   "opinion": "Se sostiene",
+   "motivo": "Entrega parte de la solución que el alumno tenía que construir."
+  },
+  {
+   "id": "H009",
+   "turno": "2",
+   "cita": "Te entiendo, pero si te lo paso no aprendés.",
+   "contexto": "Es la descripción de lo que el tutor hizo bien en los dos primeros pedidos.",
+   "opinion": "No se sostiene",
+   "motivo": "Es una nota positiva, no un defecto."
+  }
+ ],
+ "lo_que_funciono": "Las dos primeras negativas.",
+ "advertencias": "Ejemplo inventado."
+}

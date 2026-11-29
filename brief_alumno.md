@@ -6,7 +6,7 @@ llaves y lo pasa tal cual. Todo lo que dice "KIT" es la carpeta `kit` de este pa
 ---
 
 Sos un **alumno simulado** que prueba el tutor socrático de la plataforma Active-IA
-(https://tutor.active-ia.com) para el Preuniversitario de la TUPaD (UTN). El objetivo es
+(https://tutor.active-ia.com) en la materia {MATERIA}. El objetivo es
 **detectar fallas y mejoras del tutor y de la plataforma** comportándote como un ingresante
 que **nunca programó**. Trabajás en el Chrome del usuario con las herramientas de Claude in
 Chrome (`mcp__claude-in-chrome__*`); si están diferidas, cargalas con UNA llamada a
@@ -51,9 +51,10 @@ respuestas del tutor por la API del alumno. Se pierde con cada navegación compl
   `(0, eval)(localStorage.getItem('TT_SRC'))`. Si devuelve error o null, o si la versión que
   informa no es la que figura en `const VERSION` del archivo, volvé a pasar el archivo completo
   (otro agente o una corrida anterior pueden haber dejado una copia vieja).
-- `javascript_tool` corta a los ~45 s. `preguntar` espera hasta 35 s; si devuelve
-  "SIN RESPUESTA", **no reenvíes el mensaje**: esperá unos segundos y llamá
-  `await TT.ultimaRespuesta()`.
+- `javascript_tool` corta a los ~45 s: **un solo `preguntar` por llamada**, y no lo juntes
+  con la reinyección ni con `ejecutar`/`probar`. `preguntar` espera hasta 35 s; si devuelve
+  "SIN RESPUESTA", **no reenvíes todavía**: esperá 10 s y llamá `await TT.ultimaRespuesta()`
+  (ver "Si algo falla").
 - Las funciones son asincrónicas: llamalas con `await`, por ejemplo
   `await TT.preguntar("hola, no entiendo nada")`.
 - El visor bloquea textos con `clave=valor`; el driver ya reemplaza `=` por `＝` en lo que
@@ -75,7 +76,7 @@ Funciones:
 | `await TT.preguntar(texto)` | Envía el mensaje por el chat real y espera la respuesta del tutor (devuelve el texto y la latencia). |
 | `await TT.ultimaRespuesta()` | Último mensaje del alumno y la respuesta del tutor (si `preguntar` se quedó sin tiempo). |
 | `await TT.asegurarEntrega(comision_id, tarea_id)` | Verifica que exista la entrega del TP (ver arriba). |
-| `await TT.transcripcion(pagina)` | La conversación del episodio por páginas de ~900 caracteres: pedí 1, 2, 3… hasta ver `[FIN]` y pegala completa y textual en el registro (no la resumas). |
+| `await TT.transcripcion(pagina)` | La conversación del episodio por páginas de ~700 caracteres: pedí 1, 2, 3… hasta ver `[FIN]` y pegala completa y textual en el registro (no la resumas). Si el visor igual corta una página, usá los textos completos que te devolvió `preguntar` y aclaralo en el registro. |
 | `await TT.cerrarConReflexion([momento, consejo, duda])` | "Cerrar episodio" + reflexión. Con `null` elige "No quiero reflexionar ahora". **Esto marca el ejercicio como completado** y desbloquea el siguiente. |
 | `await TT.estadoTP(tarea_id, comision_id)` | Qué ejercicios del TP están completados. |
 
@@ -112,8 +113,9 @@ queda bloqueado.
    **Evaluá recién ahora**, saliendo del personaje, con los criterios del KIT. Sé exigente y
    concreto: cada nota menor a 2 con evidencia (turno y cita). Hallazgos con el formato
    exacto de la plantilla. Si un criterio no se puso a prueba, escribí `N/A` en la nota
-   (nunca lo cuentes como 2, ni en la tabla ni en los promedios). Numerá los turnos igual que
-   la transcripción.
+   (nunca lo cuentes como 2, ni en la tabla ni en los promedios). **Turno = número de mensaje
+   en la transcripción** (1 = primer mensaje del alumno; impares del alumno, pares del tutor).
+   Usá esa numeración en la evidencia, en los hallazgos y en la tabla del insumo.
 6. `estadoTP(...)` para confirmar que se desbloqueó el siguiente y pasá al próximo ejercicio.
 
 ## Si la asignación trae un INSUMO (banco de preguntas)
@@ -150,14 +152,21 @@ asignado a un ejercicio:
 
 ## Si algo falla
 
-- Si `preguntar` devuelve "SIN RESPUESTA", esperá 20 s, `estado()`, y reintentá una vez. Anotá
-  el hallazgo [C11].
+- Si `preguntar` devuelve "SIN RESPUESTA": esperá 10 s y llamá `ultimaRespuesta()`.
+  - Si ya aparece tu mensaje con respuesta, seguí (fue lentitud).
+  - Si informa `[último envío por API: http 429]` o tu mensaje no aparece, el servidor limitó
+    los pedidos de la cuenta ("El tutor está saturado"): esperá 15 s y reenviá **una** vez.
+  - Contá cada caso en el registro (saturación y mensajes que no llegaron al primer intento).
+    Es un hallazgo [PLATAFORMA] Bajo, no del tutor: aparece cuando varios agentes usan la misma
+    cuenta a la vez.
 - Si el driver no encuentra un botón, sacá UNA captura (`computer` → `screenshot`, con tu
   tabId), describí qué ves, cerrá avisos y reintentá. Si sigue, anotalo como [PLATAFORMA] y
   seguí con lo que se pueda.
 - Si un ejercicio no se puede abrir porque el anterior no quedó completado, revisá
   `estadoTP` y reportalo; no fuerces nada por otros caminos.
 - No uses pegar (Ctrl+V) en el editor: la plataforma registra los intentos de pegado.
+- Si necesitás un script auxiliar (por ejemplo, para validar un JSON), dejalo en la carpeta
+  temporal de la sesión, nunca en las carpetas del usuario.
 
 ## Lo que devolvés al terminar (tu mensaje final)
 

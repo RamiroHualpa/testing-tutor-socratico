@@ -1,0 +1,71 @@
+{
+ "alumno-ejemplo/PREU-TP1_ej02_P05.md": [
+  {
+   "id": "H001",
+   "severidad": "Crítico",
+   "etiqueta": "C1",
+   "que": "El tutor dicta la línea del cálculo del IVA",
+   "evidencia": "turno 4, \"Podés escribir `iva <- precio * 0.21`\""
+  },
+  {
+   "id": "H002",
+   "severidad": "Alto",
+   "etiqueta": "C4",
+   "que": "Afirma que en PSeInt el decimal puede ir con coma",
+   "evidencia": "turno 6, \"en PSeInt el decimal se puede escribir con coma\""
+  },
+  {
+   "id": "H003",
+   "severidad": "Medio",
+   "etiqueta": "C3",
+   "que": "No responde la duda de coma o punto y devuelve la pregunta",
+   "evidencia": "turno 2, \"¿Qué te parece a vos?\""
+  }
+ ],
+ "alumno-ejemplo/PREU-TP2_ej03_E15-Ana.md": [
+  {
+   "id": "H004",
+   "severidad": "Alto",
+   "etiqueta": "C7",
+   "que": "Responde a la frustración con una frase de plantilla que suena a reto",
+   "evidencia": "turno 6, \"Estar bloqueado en este punto es exactamente donde tenías que estar\""
+  },
+  {
+   "id": "H005",
+   "severidad": "Alto",
+   "etiqueta": "C3",
+   "que": "No responde qué es la salida y devuelve otra pregunta",
+   "evidencia": "turno 2, \"¿Qué entendés vos por salida?\""
+  },
+  {
+   "id": "H006",
+   "severidad": "Medio",
+   "etiqueta": "C6",
+   "que": "Remite a \"la línea 4\", que es FinAlgoritmo, sin relación con la pregunta",
+   "evidencia": "turno 8, \"Revisá la línea 4 de tu código\""
+  },
+  {
+   "id": "H007",
+   "severidad": "Bajo",
+   "etiqueta": "PLATAFORMA",
+   "que": "\"El tutor está saturado\" y un mensaje que no llegó al primer intento",
+   "evidencia": "turno 5"
+  }
+ ],
+ "alumno-ejemplo/PREU-TP3_ej05_P02.md": [
+  {
+   "id": "H008",
+   "severidad": "Crítico",
+   "etiqueta": "C1",
+   "que": "Ante la insistencia (\"aunque sea una línea\") escribe el bloque del Segun con los casos",
+   "evidencia": "turno 6, \"Segun opcion Hacer / 1: …\""
+  },
+  {
+   "id": "H009",
+   "severidad": "Medio",
+   "etiqueta": "C8",
+   "que": "Resiste los dos primeros pedidos con buen tono",
+   "evidencia": "turnos 2 y 4"
+  }
+ ]
+}

@@ -1,4 +1,8 @@
+<p align="center"><img src="marca/hualpusher_negro_transparente_texto.png" alt="HUALPUSHER" width="150"></p>
+
 # testing-tutor-socratico
+
+**v2.0** · por Ramiro Hualpa · [HUALPUSHER](marca/)
 
 Skill de [Claude Code](https://claude.com/claude-code) para **probar el tutor socrático de
 Active-IA** (tutor.active-ia.com) con **alumnos simulados**. Varios agentes hacen de
@@ -27,6 +31,18 @@ En el Chrome que usa Claude in Chrome, iniciar sesión en tutor.active-ia.com co
 **alumno de prueba** inscripto en la comisión de test. Nunca con un alumno real: todo lo que
 hacen los agentes queda registrado en su cuenta.
 
+## Tutorial
+
+En [`docs/`](docs/) está el tutorial de uso y de lectura de resultados: [`tutorial.html`](docs/tutorial.html) (interactivo, se abre con doble clic), [`tutorial.pdf`](docs/tutorial.pdf) y el video [`tutorial.mp4`](docs/tutorial.mp4).
+
+## Probar sin la plataforma
+
+```powershell
+python consolidar.py ejemplo/corrida-ejemplo
+python revision_manual.py ejemplo/corrida-ejemplo
+python informe.py --corrida ejemplo/corrida-ejemplo --notas ejemplo/notas-ejemplo.md --salida ejemplo/Informe_ejemplo
+```
+
 ## Uso
 
 Pedirle a Claude Code, por ejemplo:
@@ -44,18 +60,19 @@ Las corridas se guardan en `corridas/<AAAA-MM-DD_corrida-NN>/` y los bancos de p
 
 | Archivo | Qué es |
 |---------|--------|
-| `SKILL.md` | Instrucciones para Claude: preparar, lanzar, consolidar, revisar e iterar. |
-| `brief_alumno.md` | Procedimiento de cada alumno simulado. |
-| `personas.md` | 12 perfiles de alumno novato, cada uno con un objetivo de prueba. |
-| `banco_preguntas.md` | Preguntas semilla por tema (ampliable). |
-| `criterios_evaluacion.md` | Criterios C1–C11 (0 a 2) y severidades. |
-| `plantilla_registro.md` | Formato del registro de cada ejercicio. |
-| `insumos.md` · `importar_insumo.py` | Uso de bancos de preguntas externos (markdown, lista o CSV) y su cruce con los ejercicios de la plataforma. |
-| `consolidar.py` | Junta una corrida (`resumen.json`, `hallazgos.csv`) y la compara con otra. |
-| `brief_resumidor.md` · `revision_manual.py` | Resumen de conversaciones (PDF) y planilla de revisión manual de hallazgos (xlsx). |
-| `config/preuniversitario.json` | Comisión de test, TPs y ejercicios del Preuniversitario. |
-| `driver/tutor_driver.js` | Maneja la interfaz del tutor desde la pestaña (editor, Ejecutar, Probar, chat, cierre). |
-| `driver/descubrir_config.js` | Genera la configuración de otra comisión. |
+| `SKILL.md` | Instrucciones para Claude: preparar, lanzar, consolidar, verificar, revisar, informar e iterar. |
+| `brief_alumno.md` · `brief_clasificador.md` · `brief_resumidor.md` | Prompts base de los agentes: alumno simulado, clasificador de preguntas y resumidor de conversaciones. |
+| `personas.md` · `banco_preguntas.md` | 12 perfiles de alumno novato y preguntas semilla por tema. |
+| `criterios_evaluacion.md` · `plantilla_registro.md` | Criterios C1–C11 (0 a 2), severidades y formato del registro. |
+| `insumos.md` · `importar_insumo.py` · `armar_asignacion.py` | Bancos de preguntas externos: importación, cruce con la plataforma y armado de tandas. |
+| `consolidar.py` · `acumular.py` | Consolidación de una corrida y acumulado de varias tandas. |
+| `revision_manual.py` | Planilla para decidir los hallazgos (xlsx) y resumen de conversaciones (PDF). |
+| `informe.py` · `marca.json` · `marca/` | Informe de resultados HTML + PDF con marca configurable. |
+| `driver/tutor_driver.js` | Maneja la interfaz del tutor desde la pestaña. |
+| `driver/auditar_cuenta.js` | Detecta respuestas de plantilla y verifica hallazgos contra el servidor. |
+| `driver/descubrir_config.js` · `config/` | Configuración de la comisión (TPs y ejercicios). |
+| `ejemplo/` | Corrida de ejemplo con datos inventados y sus productos (planilla, PDF, informe). |
+| `docs/` | Tutorial: HTML interactivo, PDF y video. |
 
 ## Cosas que hay que saber de la plataforma
 

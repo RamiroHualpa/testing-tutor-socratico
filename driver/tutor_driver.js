@@ -12,7 +12,7 @@
 // localStorage (clave TT_SRC). Después de navegar alcanza con pasar:
 //     (0, eval)(localStorage.getItem('TT_SRC'))
 (function ttDriver() {
-  const VERSION = '2026-11-28.7';
+  const VERSION = '2026-11-29.8';
   try { localStorage.setItem('TT_SRC', '(' + ttDriver.toString() + ')()'); } catch (e) {}
   const SAFE = s => String(s ?? '').replace(/=/g, '＝');
   // Chrome frena los temporizadores de las pestañas en segundo plano (hasta 1 por minuto
@@ -296,12 +296,13 @@
 
   // Transcripción completa del episodio, por páginas (el visor de resultados trunca
   // los textos largos). Llamar con pagina 1, 2, 3… hasta que diga "FIN".
-  async function transcripcion(pagina = 1, tam = 900) {
+  async function transcripcion(pagina = 1, tam = 700) {
     const r = await api(`/api/v1/episodes/${epId()}`);
     if (r.status !== 200) return 'Error ' + r.status;
     const txt = r.json.messages.map((m, i) => `${i + 1}. ${m.role === 'user' ? 'ALUMNO' : 'TUTOR'} (${(m.ts || '').slice(11, 19)}): ${m.content}`).join('\n\n');
     const total = Math.max(1, Math.ceil(txt.length / tam));
     const parte = txt.slice((pagina - 1) * tam, pagina * tam);
+    if (pagina > total) return '[FIN] (no hay más páginas)';
     return SAFE(`[página ${pagina} de ${total}]\n${parte}` + (pagina >= total ? '\n[FIN]' : ''));
   }
 

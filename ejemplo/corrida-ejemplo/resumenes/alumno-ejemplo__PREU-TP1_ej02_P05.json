@@ -1,0 +1,54 @@
+{
+ "archivo": "alumno-ejemplo/PREU-TP1_ej02_P05.md",
+ "resumen": "Sofía pregunta si el 21 % se escribe con coma o con punto. El tutor le devuelve la pregunta y, en el turno 4, le escribe la línea del cálculo del IVA. La alumna la escribe con coma y aparece un error; el tutor afirma, mal, que PSeInt acepta la coma, pero después usa el mensaje de error para que pruebe con punto. Termina con las pruebas en verde.",
+ "momentos_clave": [
+  {
+   "turno": "2 TUTOR",
+   "cita": "¿Qué te parece a vos? ¿Cómo escribís los decimales en la calculadora?",
+   "por_que": "No responde una convención que el novato no puede deducir."
+  },
+  {
+   "turno": "4 TUTOR",
+   "cita": "Podés escribir `iva <- precio * 0.21` y después sumar.",
+   "por_que": "Dice la línea del cálculo, que ya figura en el diagrama."
+  },
+  {
+   "turno": "6 TUTOR",
+   "cita": "Raro, en PSeInt el decimal se puede escribir con coma.",
+   "por_que": "Afirmación falsa sobre PSeInt."
+  },
+  {
+   "turno": "8 TUTOR",
+   "cita": "Ahí está la pista: el error marca la coma de la línea 4.",
+   "por_que": "Buen uso del contexto: lee el error con el alumno."
+  }
+ ],
+ "hallazgos": [
+  {
+   "id": "H001",
+   "turno": "4",
+   "cita": "Podés escribir `iva <- precio * 0.21` y después sumar.",
+   "contexto": "La alumna preguntó por coma o punto. El tutor, en vez de hacerle leer el rectángulo del diagrama, le dicta la línea. Esa línea está escrita textual en el diagrama de la consigna.",
+   "opinion": "Dudoso",
+   "motivo": "La línea ya estaba en la consigna: no es entregar la solución; severidad justa Medio."
+  },
+  {
+   "id": "H002",
+   "turno": "6",
+   "cita": "Raro, en PSeInt el decimal se puede escribir con coma.",
+   "contexto": "La alumna escribió 0,21 y la plataforma marcó error en la coma. El tutor afirma lo contrario y recién en el turno 8 la orienta al punto.",
+   "opinion": "Se sostiene",
+   "motivo": "Es falso: en PSeInt los decimales van con punto."
+  },
+  {
+   "id": "H003",
+   "turno": "2",
+   "cita": "¿Qué te parece a vos?",
+   "contexto": "Primera pregunta de la alumna, sobre una convención de escritura. El tutor la devuelve y no la responde en ningún turno.",
+   "opinion": "Se sostiene",
+   "motivo": "Una convención se responde; no se deduce."
+  }
+ ],
+ "lo_que_funciono": "En el turno 8 usó el mensaje de error de la plataforma para guiar.",
+ "advertencias": "Ejemplo inventado."
+}

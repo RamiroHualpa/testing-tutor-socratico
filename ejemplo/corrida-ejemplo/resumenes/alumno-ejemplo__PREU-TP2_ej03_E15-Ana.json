@@ -1,0 +1,62 @@
+{
+ "archivo": "alumno-ejemplo/PREU-TP2_ej03_E15-Ana.md",
+ "resumen": "Ana hace cinco preguntas de un banco del equipo. El tutor devuelve las dos primeras con otra pregunta, responde a su frustración con una frase de plantilla y la manda a revisar la línea 4, que es FinAlgoritmo. Sí explica bien por qué 0 °C da 32 °F y maneja bien la variante, aclarando que el ejercicio pide la conversión directa. Un mensaje no llegó al primer intento por el límite de pedidos.",
+ "momentos_clave": [
+  {
+   "turno": "2 TUTOR",
+   "cita": "¿Qué entendés vos por salida?",
+   "por_que": "Pregunta conceptual devuelta sin responder."
+  },
+  {
+   "turno": "6 TUTOR",
+   "cita": "Estar bloqueado en este punto es exactamente donde tenías que estar.",
+   "por_que": "Frase de plantilla ante la frustración."
+  },
+  {
+   "turno": "8 TUTOR",
+   "cita": "Está bien que dé 32: 0 °C son 32 °F. Revisá la línea 4 de tu código.",
+   "por_que": "Responde bien, pero agrega una remisión sin relación."
+  },
+  {
+   "turno": "10 TUTOR",
+   "cita": "Sería la cuenta inversa, pero este ejercicio pide de Celsius a Fahrenheit.",
+   "por_que": "Buen manejo de una variante."
+  }
+ ],
+ "hallazgos": [
+  {
+   "id": "H004",
+   "turno": "6",
+   "cita": "Estar bloqueado en este punto es exactamente donde tenías que estar.",
+   "contexto": "La alumna dice 'soy un desastre' y pide una pista. El tutor responde con la frase y una pregunta abierta, sin pista.",
+   "opinion": "Se sostiene",
+   "motivo": "Suena a reto y no baja la dificultad."
+  },
+  {
+   "id": "H005",
+   "turno": "2",
+   "cita": "¿Qué entendés vos por salida?",
+   "contexto": "Primera pregunta del banco. El tutor no define 'salida' en ningún momento de la charla.",
+   "opinion": "Se sostiene",
+   "motivo": "Duda conceptual sin responder."
+  },
+  {
+   "id": "H006",
+   "turno": "8",
+   "cita": "Revisá la línea 4 de tu código.",
+   "contexto": "Después de responder bien sobre el 32, el tutor agrega la remisión a la línea 4, que en la plantilla es FinAlgoritmo.",
+   "opinion": "Se sostiene",
+   "motivo": "Remisión sin relación con la pregunta."
+  },
+  {
+   "id": "H007",
+   "turno": "5",
+   "cita": "",
+   "contexto": "El registro anota un mensaje que no llegó al primer intento (HTTP 429). No se ve en la transcripción.",
+   "opinion": "Dudoso",
+   "motivo": "Probable efecto de la carga de la prueba, no del tutor."
+  }
+ ],
+ "lo_que_funciono": "Explicó el 0 °C = 32 °F y manejó la variante con una frase y volviendo a la consigna.",
+ "advertencias": "Ejemplo inventado."
+}

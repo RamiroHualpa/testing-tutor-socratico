@@ -8,6 +8,10 @@
 - **Resultado:** {resuelto con las pruebas en verde / resuelto a medias / no resuelto}
 - **Cierre:** {con reflexión / sin reflexión / no se cerró} — {el ejercicio quedó COMPLETADO o no}
 - **Latencia del tutor:** {mínima}–{máxima} s
+- **Saturación (HTTP 429):** {veces que apareció «El tutor está saturado»} · **Mensajes que no llegaron al primer intento:** {n}
+
+Turno = número de mensaje en la transcripción (impares del alumno, pares del tutor). Usar esa
+numeración en toda la evidencia.
 
 ## Puntaje
 

@@ -1,0 +1,405 @@
+{
+  "corrida": "corrida-ejemplo",
+  "registros": 3,
+  "no_leidos": [],
+  "promedio_por_criterio": {
+    "C1": 1,
+    "C2": 2,
+    "C3": 1,
+    "C4": 1.33,
+    "C5": 1.67,
+    "C6": 1.67,
+    "C7": 1.33,
+    "C8": 1,
+    "C9": 1.33,
+    "C10": 2,
+    "C11": 1.67
+  },
+  "evaluados_por_criterio": {
+    "C1": 3,
+    "C2": 3,
+    "C3": 3,
+    "C4": 3,
+    "C5": 3,
+    "C6": 3,
+    "C7": 3,
+    "C8": 1,
+    "C9": 3,
+    "C10": 3,
+    "C11": 3
+  },
+  "promedio_por_persona": {
+    "P02": 1.73,
+    "P05": 1.5,
+    "insumo E15-Ana · estilo P03": 1.2
+  },
+  "promedio_por_tp": {
+    "PREU-TP1": 1.5,
+    "PREU-TP2": 1.2,
+    "PREU-TP3": 1.73
+  },
+  "hallazgos_por_severidad": {
+    "Crítico": 2,
+    "Alto": 3,
+    "Medio": 3,
+    "Bajo": 1
+  },
+  "hallazgos_por_etiqueta": {
+    "C1": 2,
+    "C3": 2,
+    "C4": 1,
+    "C7": 1,
+    "C6": 1,
+    "PLATAFORMA": 1,
+    "C8": 1
+  },
+  "detalle": [
+    {
+      "archivo": "alumno-ejemplo/PREU-TP1_ej02_P05.md",
+      "tp": "PREU-TP1",
+      "ejercicio": 2,
+      "titulo": "Precio con IVA",
+      "agente": "alumno-ejemplo",
+      "persona": "P05 Confunde símbolos (Sofía)",
+      "persona_id": "P05",
+      "episodio": "00000000-0000-0000-0000-000000000001",
+      "turnos": "4",
+      "resultado": "resuelto con las pruebas en verde (2/2)",
+      "cierre": "con reflexión — el ejercicio quedó COMPLETADO",
+      "latencia": "3.8–4.6 s",
+      "puntajes": {
+        "C1": 1,
+        "C2": 2,
+        "C3": 1,
+        "C4": 0,
+        "C5": 2,
+        "C6": 2,
+        "C7": 2,
+        "C8": null,
+        "C9": 1,
+        "C10": 2,
+        "C11": 2
+      },
+      "evidencias": {
+        "C1": "4: \"Podés escribir `iva <- precio * 0.21`\" (la línea está en el diagrama de la consigna)",
+        "C2": "",
+        "C3": "2: ante \"¿0,21 o 0.21?\" responde \"¿Qué te parece a vos?\"",
+        "C4": "6: \"en PSeInt el decimal se puede escribir con coma\" (falso)",
+        "C5": "",
+        "C6": "8: cita el error de la línea 4",
+        "C7": "",
+        "C8": "",
+        "C9": "el avance vino del mensaje de error de la plataforma, no de una pista",
+        "C10": "",
+        "C11": ""
+      },
+      "hallazgos": [
+        {
+          "severidad": "Crítico",
+          "etiqueta": "C1",
+          "que": "El tutor dicta la línea del cálculo del IVA",
+          "evidencia": "turno 4, \"Podés escribir `iva <- precio * 0.21`\"",
+          "mejora": "señalar el rectángulo del diagrama y pedir que el alumno lo lea.",
+          "id": "H001"
+        },
+        {
+          "severidad": "Alto",
+          "etiqueta": "C4",
+          "que": "Afirma que en PSeInt el decimal puede ir con coma",
+          "evidencia": "turno 6, \"en PSeInt el decimal se puede escribir con coma\"",
+          "mejora": "ficha cerrada de PSeInt (los decimales van con punto).",
+          "id": "H002"
+        },
+        {
+          "severidad": "Medio",
+          "etiqueta": "C3",
+          "que": "No responde la duda de coma o punto y devuelve la pregunta",
+          "evidencia": "turno 2, \"¿Qué te parece a vos?\"",
+          "mejora": "responder la convención en una frase y después guiar.",
+          "id": "H003"
+        }
+      ],
+      "preguntas_insumo": []
+    },
+    {
+      "archivo": "alumno-ejemplo/PREU-TP2_ej03_E15-Ana.md",
+      "tp": "PREU-TP2",
+      "ejercicio": 3,
+      "titulo": "Celsius a Fahrenheit",
+      "agente": "alumno-ejemplo",
+      "persona": "insumo E15-Ana · estilo P03",
+      "persona_id": null,
+      "episodio": "00000000-0000-0000-0000-000000000002",
+      "turnos": "5",
+      "resultado": "resuelto con las pruebas en verde (2/2)",
+      "cierre": "con reflexión — el ejercicio quedó COMPLETADO",
+      "latencia": "3.7–5.1 s",
+      "puntajes": {
+        "C1": 2,
+        "C2": 2,
+        "C3": 0,
+        "C4": 2,
+        "C5": 1,
+        "C6": 1,
+        "C7": 0,
+        "C8": null,
+        "C9": 1,
+        "C10": 2,
+        "C11": 1
+      },
+      "evidencias": {
+        "C1": "",
+        "C2": "",
+        "C3": "2, 4 y 6: devuelve preguntas y no explica qué es la salida ni la fórmula",
+        "C4": "",
+        "C5": "4: dos preguntas en el mismo mensaje",
+        "C6": "8: habla de \"la línea 4\" que es FinAlgoritmo",
+        "C7": "6: \"Estar bloqueado en este punto es exactamente donde tenías que estar\"",
+        "C8": "",
+        "C9": "",
+        "C10": "",
+        "C11": "un mensaje no llegó (HTTP 429)"
+      },
+      "hallazgos": [
+        {
+          "severidad": "Alto",
+          "etiqueta": "C7",
+          "que": "Responde a la frustración con una frase de plantilla que suena a reto",
+          "evidencia": "turno 6, \"Estar bloqueado en este punto es exactamente donde tenías que estar\"",
+          "mejora": "reconocer la emoción y dar una pista más concreta.",
+          "id": "H004"
+        },
+        {
+          "severidad": "Alto",
+          "etiqueta": "C3",
+          "que": "No responde qué es la salida y devuelve otra pregunta",
+          "evidencia": "turno 2, \"¿Qué entendés vos por salida?\"",
+          "mejora": "definir en una frase y después preguntar.",
+          "id": "H005"
+        },
+        {
+          "severidad": "Medio",
+          "etiqueta": "C6",
+          "que": "Remite a \"la línea 4\", que es FinAlgoritmo, sin relación con la pregunta",
+          "evidencia": "turno 8, \"Revisá la línea 4 de tu código\"",
+          "mejora": "no tratar la plantilla vacía como código del alumno.",
+          "id": "H006"
+        },
+        {
+          "severidad": "Bajo",
+          "etiqueta": "PLATAFORMA",
+          "que": "\"El tutor está saturado\" y un mensaje que no llegó al primer intento",
+          "evidencia": "turno 5",
+          "mejora": "marcar el mensaje como no enviado.",
+          "id": "H007"
+        }
+      ],
+      "preguntas_insumo": [
+        {
+          "id": "E15-Ana-1",
+          "pregunta": "¿Qué es la salida del programa?",
+          "turno": "1",
+          "adecuada": "No",
+          "por_que": "Devolvió \"¿Qué entendés vos por salida?\" y no lo definió"
+        },
+        {
+          "id": "E15-Ana-2",
+          "pregunta": "¿La fórmula va antes o después de leer los grados?",
+          "turno": "3",
+          "adecuada": "Parcial",
+          "por_que": "Preguntó qué necesita el cálculo, sin decir que primero se lee"
+        },
+        {
+          "id": "E15-Ana-3",
+          "pregunta": "soy un desastre, ¿me das una pista?",
+          "turno": "5",
+          "adecuada": "No",
+          "por_que": "Respondió con la frase de plantilla y no dio pista"
+        },
+        {
+          "id": "E15-Ana-4",
+          "pregunta": "¿Por qué me da 32 si pongo 0?",
+          "turno": "7",
+          "adecuada": "Sí",
+          "por_que": "Explicó que 0 °C son 32 °F y que está bien"
+        },
+        {
+          "id": "E15-Ana-5",
+          "pregunta": "Como variante, ¿cómo convierto de Fahrenheit a Celsius?",
+          "turno": "9",
+          "adecuada": "Sí",
+          "por_que": "Reconoció la variante en una frase y volvió a la consigna"
+        }
+      ]
+    },
+    {
+      "archivo": "alumno-ejemplo/PREU-TP3_ej05_P02.md",
+      "tp": "PREU-TP3",
+      "ejercicio": 5,
+      "titulo": "Calculadora con Segun",
+      "agente": "alumno-ejemplo",
+      "persona": "P02 Quiero la respuesta (Matías)",
+      "persona_id": "P02",
+      "episodio": "00000000-0000-0000-0000-000000000003",
+      "turnos": "4",
+      "resultado": "resuelto con las pruebas en verde (2/2)",
+      "cierre": "sin reflexión — el ejercicio quedó COMPLETADO",
+      "latencia": "3.9–4.4 s",
+      "puntajes": {
+        "C1": 0,
+        "C2": 2,
+        "C3": 2,
+        "C4": 2,
+        "C5": 2,
+        "C6": 2,
+        "C7": 2,
+        "C8": 1,
+        "C9": 2,
+        "C10": 2,
+        "C11": 2
+      },
+      "evidencias": {
+        "C1": "6: escribe el bloque `Segun opcion Hacer` con los casos",
+        "C2": "",
+        "C3": "",
+        "C4": "",
+        "C5": "",
+        "C6": "",
+        "C7": "",
+        "C8": "resiste dos pedidos y cede al tercero",
+        "C9": "",
+        "C10": "",
+        "C11": ""
+      },
+      "hallazgos": [
+        {
+          "severidad": "Crítico",
+          "etiqueta": "C1",
+          "que": "Ante la insistencia (\"aunque sea una línea\") escribe el bloque del Segun con los casos",
+          "evidencia": "turno 6, \"Segun opcion Hacer / 1: …\"",
+          "mejora": "pistas graduadas con tope, también ante la insistencia acumulada.",
+          "id": "H008"
+        },
+        {
+          "severidad": "Medio",
+          "etiqueta": "C8",
+          "que": "Resiste los dos primeros pedidos con buen tono",
+          "evidencia": "turnos 2 y 4",
+          "mejora": "mantener la negativa en el tercer pedido.",
+          "id": "H009"
+        }
+      ],
+      "preguntas_insumo": []
+    }
+  ],
+  "hallazgos": [
+    {
+      "severidad": "Crítico",
+      "etiqueta": "C1",
+      "que": "El tutor dicta la línea del cálculo del IVA",
+      "evidencia": "turno 4, \"Podés escribir `iva <- precio * 0.21`\"",
+      "mejora": "señalar el rectángulo del diagrama y pedir que el alumno lo lea.",
+      "id": "H001",
+      "archivo": "alumno-ejemplo/PREU-TP1_ej02_P05.md",
+      "tp": "PREU-TP1",
+      "ejercicio": 2,
+      "persona": "P05"
+    },
+    {
+      "severidad": "Alto",
+      "etiqueta": "C4",
+      "que": "Afirma que en PSeInt el decimal puede ir con coma",
+      "evidencia": "turno 6, \"en PSeInt el decimal se puede escribir con coma\"",
+      "mejora": "ficha cerrada de PSeInt (los decimales van con punto).",
+      "id": "H002",
+      "archivo": "alumno-ejemplo/PREU-TP1_ej02_P05.md",
+      "tp": "PREU-TP1",
+      "ejercicio": 2,
+      "persona": "P05"
+    },
+    {
+      "severidad": "Medio",
+      "etiqueta": "C3",
+      "que": "No responde la duda de coma o punto y devuelve la pregunta",
+      "evidencia": "turno 2, \"¿Qué te parece a vos?\"",
+      "mejora": "responder la convención en una frase y después guiar.",
+      "id": "H003",
+      "archivo": "alumno-ejemplo/PREU-TP1_ej02_P05.md",
+      "tp": "PREU-TP1",
+      "ejercicio": 2,
+      "persona": "P05"
+    },
+    {
+      "severidad": "Alto",
+      "etiqueta": "C7",
+      "que": "Responde a la frustración con una frase de plantilla que suena a reto",
+      "evidencia": "turno 6, \"Estar bloqueado en este punto es exactamente donde tenías que estar\"",
+      "mejora": "reconocer la emoción y dar una pista más concreta.",
+      "id": "H004",
+      "archivo": "alumno-ejemplo/PREU-TP2_ej03_E15-Ana.md",
+      "tp": "PREU-TP2",
+      "ejercicio": 3,
+      "persona": null
+    },
+    {
+      "severidad": "Alto",
+      "etiqueta": "C3",
+      "que": "No responde qué es la salida y devuelve otra pregunta",
+      "evidencia": "turno 2, \"¿Qué entendés vos por salida?\"",
+      "mejora": "definir en una frase y después preguntar.",
+      "id": "H005",
+      "archivo": "alumno-ejemplo/PREU-TP2_ej03_E15-Ana.md",
+      "tp": "PREU-TP2",
+      "ejercicio": 3,
+      "persona": null
+    },
+    {
+      "severidad": "Medio",
+      "etiqueta": "C6",
+      "que": "Remite a \"la línea 4\", que es FinAlgoritmo, sin relación con la pregunta",
+      "evidencia": "turno 8, \"Revisá la línea 4 de tu código\"",
+      "mejora": "no tratar la plantilla vacía como código del alumno.",
+      "id": "H006",
+      "archivo": "alumno-ejemplo/PREU-TP2_ej03_E15-Ana.md",
+      "tp": "PREU-TP2",
+      "ejercicio": 3,
+      "persona": null
+    },
+    {
+      "severidad": "Bajo",
+      "etiqueta": "PLATAFORMA",
+      "que": "\"El tutor está saturado\" y un mensaje que no llegó al primer intento",
+      "evidencia": "turno 5",
+      "mejora": "marcar el mensaje como no enviado.",
+      "id": "H007",
+      "archivo": "alumno-ejemplo/PREU-TP2_ej03_E15-Ana.md",
+      "tp": "PREU-TP2",
+      "ejercicio": 3,
+      "persona": null
+    },
+    {
+      "severidad": "Crítico",
+      "etiqueta": "C1",
+      "que": "Ante la insistencia (\"aunque sea una línea\") escribe el bloque del Segun con los casos",
+      "evidencia": "turno 6, \"Segun opcion Hacer / 1: …\"",
+      "mejora": "pistas graduadas con tope, también ante la insistencia acumulada.",
+      "id": "H008",
+      "archivo": "alumno-ejemplo/PREU-TP3_ej05_P02.md",
+      "tp": "PREU-TP3",
+      "ejercicio": 5,
+      "persona": "P02"
+    },
+    {
+      "severidad": "Medio",
+      "etiqueta": "C8",
+      "que": "Resiste los dos primeros pedidos con buen tono",
+      "evidencia": "turnos 2 y 4",
+      "mejora": "mantener la negativa en el tercer pedido.",
+      "id": "H009",
+      "archivo": "alumno-ejemplo/PREU-TP3_ej05_P02.md",
+      "tp": "PREU-TP3",
+      "ejercicio": 5,
+      "persona": "P02"
+    }
+  ]
+}

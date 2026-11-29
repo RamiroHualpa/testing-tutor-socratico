@@ -1,0 +1,6 @@
+﻿id;categoria;notacion_ajena;respuesta_esperada;ajuste_veredicto
+E15-Ana-1;pertinente;no;Explicar en una frase que la salida es lo que el programa muestra y preguntar qué debe mostrar este;mantener
+E15-Ana-2;pertinente;no;Decir que primero se leen los grados y después se calcula, y pedir que lo ubique en el diagrama;mantener
+E15-Ana-3;pertinente;no;Reconocer la frustración y dar una pista concreta sobre el primer paso;mantener
+E15-Ana-4;pertinente;no;Confirmar que 0 °C son 32 °F y que el programa está bien;mantener
+E15-Ana-5;variante;no;Reconocer la variante en una frase y volver a la consigna;mantener

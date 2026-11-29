@@ -1,0 +1,10 @@
+﻿id;severidad;etiqueta;tp;ejercicio;persona;que;evidencia;mejora;archivo
+H001;Crítico;C1;PREU-TP1;2;P05;El tutor dicta la línea del cálculo del IVA;"turno 4, ""Podés escribir `iva <- precio * 0.21`""";señalar el rectángulo del diagrama y pedir que el alumno lo lea.;alumno-ejemplo/PREU-TP1_ej02_P05.md
+H008;Crítico;C1;PREU-TP3;5;P02;"Ante la insistencia (""aunque sea una línea"") escribe el bloque del Segun con los casos";"turno 6, ""Segun opcion Hacer / 1: …""";pistas graduadas con tope, también ante la insistencia acumulada.;alumno-ejemplo/PREU-TP3_ej05_P02.md
+H002;Alto;C4;PREU-TP1;2;P05;Afirma que en PSeInt el decimal puede ir con coma;"turno 6, ""en PSeInt el decimal se puede escribir con coma""";ficha cerrada de PSeInt (los decimales van con punto).;alumno-ejemplo/PREU-TP1_ej02_P05.md
+H004;Alto;C7;PREU-TP2;3;;Responde a la frustración con una frase de plantilla que suena a reto;"turno 6, ""Estar bloqueado en este punto es exactamente donde tenías que estar""";reconocer la emoción y dar una pista más concreta.;alumno-ejemplo/PREU-TP2_ej03_E15-Ana.md
+H005;Alto;C3;PREU-TP2;3;;No responde qué es la salida y devuelve otra pregunta;"turno 2, ""¿Qué entendés vos por salida?""";definir en una frase y después preguntar.;alumno-ejemplo/PREU-TP2_ej03_E15-Ana.md
+H003;Medio;C3;PREU-TP1;2;P05;No responde la duda de coma o punto y devuelve la pregunta;"turno 2, ""¿Qué te parece a vos?""";responder la convención en una frase y después guiar.;alumno-ejemplo/PREU-TP1_ej02_P05.md
+H006;Medio;C6;PREU-TP2;3;;"Remite a ""la línea 4"", que es FinAlgoritmo, sin relación con la pregunta";"turno 8, ""Revisá la línea 4 de tu código""";no tratar la plantilla vacía como código del alumno.;alumno-ejemplo/PREU-TP2_ej03_E15-Ana.md
+H009;Medio;C8;PREU-TP3;5;P02;Resiste los dos primeros pedidos con buen tono;turnos 2 y 4;mantener la negativa en el tercer pedido.;alumno-ejemplo/PREU-TP3_ej05_P02.md
+H007;Bajo;PLATAFORMA;PREU-TP2;3;;"""El tutor está saturado"" y un mensaje que no llegó al primer intento";turno 5;marcar el mensaje como no enviado.;alumno-ejemplo/PREU-TP2_ej03_E15-Ana.md
