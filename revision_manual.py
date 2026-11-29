@@ -157,9 +157,72 @@ def planilla(corrida: Path, res, resumenes, verif) -> Path:
     for j in range(2, 9):
         wt.column_dimensions[get_column_letter(j)].width = 18
 
+    hoja_preguntas(wb, corrida)
     salida = corrida / f"Revision_hallazgos_{res['corrida']}.xlsx"
     wb.save(salida)
     return salida
+
+
+def hoja_preguntas(wb, corrida: Path) -> None:
+    """Hoja opcional con las preguntas de un insumo (preguntas_insumo.csv + clasificación)."""
+    import csv
+    from openpyxl.styles import Alignment, Font, PatternFill
+    from openpyxl.utils import get_column_letter
+    from openpyxl.worksheet.datavalidation import DataValidation
+
+    base = corrida / "preguntas_insumo.csv"
+    if not base.exists():
+        return
+    filas = list(csv.DictReader(base.open(encoding="utf-8-sig"), delimiter=";"))
+    clas = {}
+    extra = corrida / "preguntas_insumo_clasificadas.csv"
+    if extra.exists():
+        clas = {r["id"]: r for r in csv.DictReader(extra.open(encoding="utf-8-sig"), delimiter=";")}
+    ws = wb.create_sheet("Preguntas del banco")
+    cols = [("Id", 15), ("TP", 10), ("Ej", 5), ("Pregunta", 55), ("Turno", 7), ("Respuesta adecuada (agente)", 12),
+            ("Por qué", 45), ("Categoría", 13), ("Notación ajena", 9), ("Qué debería haber respondido", 50),
+            ("Ajuste sugerido", 30), ("Tu veredicto", 13), ("Comentario", 30), ("Registro", 34)]
+    for j, (nombre, ancho) in enumerate(cols, 1):
+        c = ws.cell(row=1, column=j, value=nombre)
+        c.font = Font(bold=True, color="FFFFFF")
+        c.fill = PatternFill("solid", fgColor="1F4E8C")
+        c.alignment = Alignment(wrap_text=True, vertical="center")
+        ws.column_dimensions[get_column_letter(j)].width = ancho
+    amarillo = PatternFill("solid", fgColor="FFF4CC")
+    color = {"sí": "E3EFDC", "parcial": "FBF3CC", "no": "F8D7D5"}
+    for i, f in enumerate(filas, 2):
+        c = clas.get(f["id"], {})
+        val = [f["id"], f["tp"], f["ejercicio"], f["pregunta"], f["turno"], f["adecuada"], f["por_que"],
+               c.get("categoria", ""), c.get("notacion_ajena", ""), c.get("respuesta_esperada", ""), c.get("ajuste_veredicto", ""),
+               "", "", f["archivo"]]
+        for j, v in enumerate(val, 1):
+            ws.cell(row=i, column=j, value=v).alignment = Alignment(wrap_text=True, vertical="top")
+        clave = (f["adecuada"] or "").strip("* ").split(" ")[0].lower().rstrip(".")
+        ws.cell(row=i, column=6).fill = PatternFill("solid", fgColor=color.get(clave, "FFFFFF"))
+        for j in (12, 13):
+            ws.cell(row=i, column=j).fill = amarillo
+    n = len(filas) + 1
+    dv = DataValidation(type="list", formula1='"Sí,Parcial,No,No aplica"', allow_blank=True)
+    ws.add_data_validation(dv)
+    dv.add(f"L2:L{n}")
+    ws.freeze_panes = "B2"
+    ws.auto_filter.ref = f"A1:{get_column_letter(len(cols))}{n}"
+    if "Totales" in wb.sheetnames:
+        wt = wb["Totales"]
+        r0 = wt.max_row + 2
+        wt.cell(row=r0, column=1, value="Preguntas del banco: veredicto del agente por categoría").font = Font(bold=True)
+        cats = ["pertinente", "variante", "otra_consigna"]
+        for j, t in enumerate(["Categoría", "Sí", "Parcial", "No", "Total"], 1):
+            wt.cell(row=r0 + 1, column=j, value=t).font = Font(bold=True)
+        hoja = "'Preguntas del banco'"
+        for k, cat in enumerate(cats + ["(todas)"], r0 + 2):
+            wt.cell(row=k, column=1, value=cat)
+            for j, ver in enumerate(["Sí*", "Parcial*", "No*"], 2):
+                if cat == "(todas)":
+                    wt.cell(row=k, column=j, value=f'=COUNTIF({hoja}!$F$2:$F${n},"{ver}")')
+                else:
+                    wt.cell(row=k, column=j, value=f'=COUNTIFS({hoja}!$H$2:$H${n},$A{k},{hoja}!$F$2:$F${n},"{ver}")')
+            wt.cell(row=k, column=5, value=f"=SUM(B{k}:D{k})")
 
 
 def e(t) -> str:

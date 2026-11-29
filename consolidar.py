@@ -110,7 +110,7 @@ def resumir(carpeta: Path) -> dict:
     registros = []
     no_leidos = []
     for path in sorted(carpeta.rglob("*.md")):
-        if path.name.lower() in EXCLUIR or path.name.lower().startswith("informe"):
+        if path.name.lower() in EXCLUIR or path.name.lower().startswith(("informe", "asignacion", "resumen_", "revision", "mapeo")):
             continue
         reg = leer_registro(path, carpeta)
         (registros if reg else no_leidos).append(reg or str(path.relative_to(carpeta)))
