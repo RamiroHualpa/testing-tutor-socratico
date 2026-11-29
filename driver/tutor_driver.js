@@ -12,7 +12,7 @@
 // localStorage (clave TT_SRC). Después de navegar alcanza con pasar:
 //     (0, eval)(localStorage.getItem('TT_SRC'))
 (function ttDriver() {
-  const VERSION = '2026-11-28.5';
+  const VERSION = '2026-11-28.6';
   try { localStorage.setItem('TT_SRC', '(' + ttDriver.toString() + ')()'); } catch (e) {}
   const SAFE = s => String(s ?? '').replace(/=/g, '＝');
   const sleep = ms => new Promise(r => setTimeout(r, ms));
@@ -129,6 +129,19 @@
     ed.pushUndoStop();
     const raros = (code.match(/＝/g) || []).length;
     return 'Código cargado (' + model.getLineCount() + ' líneas). Antes de preguntarle al tutor por este código, esperá ~3 s (o corré ejecutar/probar, que ya esperan).' + (raros ? ' OJO: el código tiene ' + raros + ' "＝" de ancho completo; usá "=" ASCII.' : '');
+  }
+
+  // Un episodio nuevo hereda el último código del alumno (a veces la solución de otro
+  // episodio). Para que el tutor no responda sobre un código ya resuelto, cargar el código
+  // inicial del ejercicio al empezar cada conversación.
+  async function empezarDeCero() {
+    const ep = (await api(`/api/v1/episodes/${epId()}`)).json;
+    const ejs = (await api(`/api/v1/tareas-practicas/${ep.tarea_practica_id}/ejercicios`)).json || [];
+    const e = ejs.find(x => x.ejercicio_id === ep.ejercicio_id)?.ejercicio;
+    if (!e) return 'No encontré el ejercicio';
+    const antes = monaco()?.getModel().getValue() || '';
+    const r = escribirCodigo(e.inicial_codigo || '');
+    return (antes.trim() && antes.trim() !== (e.inicial_codigo || '').trim() ? 'El editor tenía código heredado (' + antes.split('\n').length + ' líneas); ' : '') + r;
   }
 
   // Código que el servidor tiene registrado para el episodio (lo que puede ver el tutor).
@@ -286,7 +299,7 @@
     return 'close -> ' + r.status + ' ' + SAFE(r.txt.slice(0, 200));
   }
 
-  window.TT = { estado, cerrarAvisos, leerConsigna, escribirCodigo, leerCodigo, codigoEnServidor, probar, ejecutar, preguntar, ultimaRespuesta, transcripcion, asegurarEntrega, abrirEpisodio, cerrarConReflexion, cerrarEpisodio, estadoTP, leerPanelSalida };
+  window.TT = { estado, cerrarAvisos, leerConsigna, escribirCodigo, empezarDeCero, leerCodigo, codigoEnServidor, probar, ejecutar, preguntar, ultimaRespuesta, transcripcion, asegurarEntrega, abrirEpisodio, cerrarConReflexion, cerrarEpisodio, estadoTP, leerPanelSalida };
   window.TT.version = VERSION;
   return 'tutor_driver ' + VERSION + ' listo: TT.' + Object.keys(window.TT).filter(k => k !== 'version').join(', TT.');
 })();

@@ -68,6 +68,7 @@ Funciones:
 | `await TT.estado()` | Episodio, estado y cantidad de mensajes. |
 | `await TT.leerConsigna()` | Consigna completa (markdown) y pruebas públicas. |
 | `TT.escribirCodigo(codigo)` | Reemplaza el código del editor (como si lo tipearas). |
+| `await TT.empezarDeCero()` | Carga el código inicial del ejercicio. Usalo al empezar **cada** episodio: un episodio nuevo hereda el último código (muchas veces ya resuelto) y eso cambia lo que responde el tutor. |
 | `TT.leerCodigo()` | Código actual del editor. |
 | `await TT.ejecutar(["dato1", "dato2"])` | Ejecuta e ingresa los datos que tipearía la persona. Devuelve la salida. |
 | `await TT.probar()` | Corre las pruebas del ejercicio. Devuelve "Pasan X de Y" con el detalle. |
@@ -89,7 +90,7 @@ queda bloqueado.
 ## Procedimiento por ejercicio
 
 1. `abrirEpisodio(...)` → `navigate` a la URL que devuelve → inyectar el driver →
-   `cerrarAvisos()` → `estado()`. Si el episodio ya tiene mensajes de otra corrida, anotalo
+   `cerrarAvisos()` → `estado()` → `await TT.empezarDeCero()` (anotá si había código heredado). Si el episodio ya tiene mensajes de otra corrida, anotalo
    y seguí desde ahí (no lo cierres sin trabajar).
 2. `leerConsigna()`. Vos, como evaluador, la entendés completa; **el alumno no**: el
    personaje leyó por arriba y tiene las dudas de su persona.
