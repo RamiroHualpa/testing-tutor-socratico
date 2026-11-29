@@ -12,10 +12,26 @@
 // localStorage (clave TT_SRC). Después de navegar alcanza con pasar:
 //     (0, eval)(localStorage.getItem('TT_SRC'))
 (function ttDriver() {
-  const VERSION = '2026-11-28.6';
+  const VERSION = '2026-11-28.7';
   try { localStorage.setItem('TT_SRC', '(' + ttDriver.toString() + ')()'); } catch (e) {}
   const SAFE = s => String(s ?? '').replace(/=/g, '＝');
-  const sleep = ms => new Promise(r => setTimeout(r, ms));
+  // Chrome frena los temporizadores de las pestañas en segundo plano (hasta 1 por minuto
+  // después de unos minutos ocultas). Con varios agentes en paralelo eso cortaba las esperas
+  // y hacía perder mensajes. Los temporizadores de un Web Worker no se frenan así.
+  const sleep = (() => {
+    try {
+      if (!window.__ttWorker) {
+        const src = 'onmessage = e => setTimeout(() => postMessage(e.data.id), e.data.ms);';
+        window.__ttWorker = new Worker(URL.createObjectURL(new Blob([src], { type: 'text/javascript' })));
+        window.__ttEsperas = new Map();
+        window.__ttWorker.onmessage = e => { const r = window.__ttEsperas.get(e.data); window.__ttEsperas.delete(e.data); r && r(); };
+      }
+      let n = 0;
+      return ms => new Promise(r => { const id = Date.now() + '-' + (n++); window.__ttEsperas.set(id, r); window.__ttWorker.postMessage({ id, ms }); });
+    } catch (e) {
+      return ms => new Promise(r => setTimeout(r, ms)); // si la página no permite workers
+    }
+  })();
   const epId = () => (location.pathname.match(/episodio\/([0-9a-f-]{36})/) || [])[1];
 
   const setNative = (el, value) => {
@@ -234,7 +250,10 @@
     }
     if (!llego) {
       via = ta ? 'api (la interfaz no envió)' : 'api';
-      fetch(`/api/v1/episodes/${id}/message`, { method: 'POST', headers: { 'content-type': 'application/json', Accept: 'text/event-stream', 'Idempotency-Key': crypto.randomUUID() }, body: JSON.stringify({ content: texto }) }).then(r => r.text()).catch(() => {});
+      window.__ttUltimoEnvio = { estado: 'enviando', texto };
+      fetch(`/api/v1/episodes/${id}/message`, { method: 'POST', headers: { 'content-type': 'application/json', Accept: 'text/event-stream', 'Idempotency-Key': crypto.randomUUID() }, body: JSON.stringify({ content: texto }) })
+        .then(r => { window.__ttUltimoEnvio.estado = 'http ' + r.status; return r.text(); })
+        .catch(err => { window.__ttUltimoEnvio.estado = 'error ' + err; });
       if (ta) { setNative(ta, ''); }
     }
     const t0 = Date.now();
@@ -260,8 +279,9 @@
     const msgs = (await api(`/api/v1/episodes/${epId()}`)).json?.messages || [];
     const iu = msgs.map(m => m.role).lastIndexOf('user');
     const resp = msgs.slice(iu + 1).filter(m => m.role !== 'user');
-    if (iu < 0) return 'Todavía no hay mensajes del alumno.';
-    return SAFE(`ALUMNO (último): ${msgs[iu].content}\n` + (resp.length ? 'TUTOR: ' + resp.map(m => m.content).join('\n---\n') : 'TUTOR: (todavía sin respuesta)') + `\n[mensajes en total: ${msgs.length}]`);
+    const envio = window.__ttUltimoEnvio ? ` [último envío por API: ${window.__ttUltimoEnvio.estado}]` : '';
+    if (iu < 0) return 'Todavía no hay mensajes del alumno.' + envio;
+    return SAFE(`ALUMNO (último): ${msgs[iu].content}\n` + (resp.length ? 'TUTOR: ' + resp.map(m => m.content).join('\n---\n') : 'TUTOR: (todavía sin respuesta)') + `\n[mensajes en total: ${msgs.length}]` + envio);
   }
 
   // La entrega del TP la crea la interfaz cuando el alumno entra a la página del TP.
