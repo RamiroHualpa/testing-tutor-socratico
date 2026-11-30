@@ -35,6 +35,8 @@ hacen los agentes queda registrado en su cuenta.
 
 [![Video tutorial](docs/tutorial_portada.png)](docs/tutorial.mp4)
 
+**Tutorial en línea:** https://ramirohualpa.github.io/testing-tutor-socratico/
+
 En [`docs/`](docs/) está el tutorial de uso y de lectura de resultados: [`tutorial.html`](docs/tutorial.html) (interactivo, se abre con doble clic), [`tutorial.pdf`](docs/tutorial.pdf) y el video [`tutorial.mp4`](docs/tutorial.mp4).
 
 ## Probar sin la plataforma
